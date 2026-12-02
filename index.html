@@ -3,64 +3,165 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>didi — Kho lưu trữ trực tuyến AI</title>
+  <title>didi — Kho lưu trữ trực tuyến</title>
   <link rel="icon" type="image/png" href="./favicon.png" />
-  <meta property="og:title" content="didi — Kho lưu trữ trực tuyến AI" />
+  <meta property="og:title" content="didi — Kho lưu trữ trực tuyến" />
   <meta property="og:description" content="Kho lưu trữ tài liệu, prompt AI thực chiến, công cụ vibe code và kinh nghiệm ứng dụng AI." />
   <meta property="og:image" content="./banner.png" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:ital,wght@1,900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Fraunces:ital,wght@1,900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
-    /* 60% Vàng chanh (#ECFCCB/#D9F99D/#FEF08A) - 30% Cam đào (#FDBA74/#FB923C) - 10% Xanh Navy (#0F172A) */
+    /* Bảng màu 60% Vàng chanh - 30% Cam đào - 10% Xanh Navy đậm */
     body {
       font-family: 'Be Vietnam Pro', sans-serif;
       color: #0f172a;
-      background: linear-gradient(132deg, #ecfccb 0%, #d9f99d 34%, #fef08a 60%, #fdba74 85%, #fb923c 100%);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(236, 252, 203, 0.95) 0%, transparent 45%),
+        radial-gradient(circle at 55% 18%, rgba(217, 249, 157, 0.85) 0%, transparent 50%),
+        radial-gradient(circle at 85% 80%, rgba(251, 146, 60, 0.55) 0%, transparent 52%),
+        linear-gradient(132deg, #ecfccb 0%, #d9f99d 35%, #fef08a 60%, #fdba74 85%, #fb923c 100%);
       background-attachment: fixed;
       overflow-x: hidden;
     }
     .font-mono { font-family: 'JetBrains Mono', monospace; }
-    .me-ai {
-      font-family: 'Fraunces', serif; font-style: italic; font-weight: 900;
-      background: linear-gradient(90deg, #ecfccb, #fef08a, #fdba74);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+
+    .me-ai-navy {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 900;
+      background: linear-gradient(90deg, #0f172a 0%, #1e293b 55%, #c2410c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
+
     .glass-header {
-      background: rgba(236, 252, 203, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(15, 23, 42, 0.14);
+      background: rgba(236, 252, 203, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.12);
     }
+
     .doc-card {
       background: linear-gradient(145deg, #0f172a, #1e293b);
-      border: 1px solid rgba(254, 215, 170, 0.25);
+      border: 1px solid rgba(254, 215, 170, 0.28);
       color: #f8fafc;
       transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
     }
     .doc-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
       border-color: #d9f99d;
-      box-shadow: 0 18px 34px -10px rgba(15, 23, 42, 0.55);
+      box-shadow: 0 20px 36px -10px rgba(15, 23, 42, 0.55);
     }
+
+    @keyframes auraBreathe {
+      0%, 100% { transform: scale(1) translateY(0); opacity: 0.72; }
+      50% { transform: scale(1.07) translateY(-6px); opacity: 0.95; }
+    }
+    .aura-orb { animation: auraBreathe 5.5s ease-in-out infinite; }
+
     .typing-cursor::after { content: "|"; animation: blink .8s infinite; margin-left: 2px; }
     @keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+
     @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
     .animate-marquee { animation: marquee 28s linear infinite; }
     .animate-marquee:hover { animation-play-state: paused; }
-    @keyframes fadeSlide { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
-    .slide-anim { animation: fadeSlide .45s ease forwards; }
-    .modal-bg { opacity:0; pointer-events:none; transition:opacity .2s ease; }
+
+    @keyframes storyReveal {
+      from { opacity: 0; filter: blur(6px); transform: translateY(14px); }
+      to { opacity: 1; filter: blur(0); transform: translateY(0); }
+    }
+    .story-anim { animation: storyReveal .55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    .cutout-portrait {
+      filter: drop-shadow(0 20px 28px rgba(15, 23, 42, 0.24));
+      -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+    }
+
+    /* =====================================================================
+       NÚT LIÊN HỆ ZALO BAY NỔI + LUỒNG ÁNH SÁNG ĐA SẮC CHẠY QUANH VIỀN
+       ===================================================================== */
+    @keyframes zaloFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes spinBorder {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    .zalo-float-wrap {
+      animation: zaloFloat 3.2s ease-in-out infinite;
+    }
+    .zalo-glow-btn {
+      position: relative;
+      display: inline-flex;
+      padding: 2.5px;
+      border-radius: 9999px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.45), 0 0 18px rgba(251, 146, 60, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .zalo-glow-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 16px 34px -6px rgba(15, 23, 42, 0.6), 0 0 26px rgba(217, 249, 157, 0.8);
+    }
+    .zalo-glow-btn::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 240%;
+      height: 450%;
+      background: conic-gradient(
+        from 0deg,
+        #d9f99d,
+        #fde047,
+        #fb923c,
+        #38bdf8,
+        #f472b6,
+        #d9f99d
+      );
+      animation: spinBorder 3s linear infinite;
+      z-index: 0;
+    }
+    .zalo-glow-inner {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem 1.1rem 0.55rem 0.6rem;
+      border-radius: 9999px;
+      background: #0f172a;
+      color: #ecfccb;
+    }
+    #floating-zalo-cta {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    #floating-zalo-cta.hidden-at-footer {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transform: translateY(24px) !important;
+    }
+
+    .modal-bg { opacity:0; pointer-events:none; transition:opacity .22s ease; }
     .modal-bg.open { opacity:1; pointer-events:auto; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-slate-900 selection:text-lime-200">
 
+  <!-- CANVAS ĐIỂM SÁNG CHỚP NHÁY & VỆT SAO BĂNG -->
+  <canvas id="fx-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
   <!-- HEADER -->
   <header class="glass-header fixed top-0 inset-x-0 z-40 h-16 sm:h-20">
     <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
       <div class="flex items-center gap-4 sm:gap-7">
-        <a href="#home" onclick="switchTab('home', event)" class="flex items-center gap-2.5">
-          <img src="./favicon.png" alt="Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-cover border border-slate-900/20 shadow" />
-          <div style="display:none" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-900 text-lime-300 items-center justify-center font-extrabold">Di</div>
+        <a href="#home" onclick="switchTab('home', event)" class="flex items-center gap-2.5 group">
+          <img src="./favicon.png" alt="didi" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover ring-2 ring-slate-900 shadow-md group-hover:scale-105 transition" />
+          <div style="display:none" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-900 text-lime-300 items-center justify-center font-extrabold">Di</div>
           <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-950">didi</span>
         </a>
         <nav class="flex items-center gap-3 sm:gap-5 text-sm sm:text-base font-bold">
@@ -75,31 +176,33 @@
   </header>
 
   <!-- MAIN -->
-  <main class="pt-20 sm:pt-24 pb-12 flex-1 flex flex-col justify-center">
+  <main class="relative z-10 pt-20 sm:pt-24 pb-10 flex-1 flex flex-col justify-center">
 
     <!-- TAB 1: TRANG CHỦ -->
-    <section id="tab-home" class="max-w-5xl mx-auto px-4 sm:px-6 py-8 flex flex-col items-center text-center">
-      <button id="idea-pill" onclick="openIdeaModal()" class="hidden mb-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900 text-lime-200 border border-orange-300/40 shadow-lg text-xs sm:text-sm font-semibold cursor-pointer">
+    <section id="tab-home" class="relative max-w-5xl mx-auto px-4 sm:px-6 py-8 flex flex-col items-center text-center">
+      <div class="aura-orb absolute -z-10 w-72 h-72 sm:w-[440px] sm:h-[440px] rounded-full bg-gradient-to-tr from-lime-200/80 via-yellow-100/70 to-orange-300/60 blur-3xl pointer-events-none"></div>
+
+      <button id="idea-pill" onclick="openIdeaModal()" class="hidden mb-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900 text-lime-200 border border-orange-300/40 shadow-lg text-xs sm:text-sm font-semibold cursor-pointer hover:scale-105 transition">
         <span class="w-2 h-2 rounded-full bg-orange-400 animate-ping"></span>
         <span class="font-mono text-orange-300 font-bold">Ý tưởng mới:</span>
         <span id="idea-pill-label" class="text-white"></span>
         <span>→</span>
       </button>
 
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900 text-lime-200 text-xs font-mono font-semibold mb-4 shadow">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900 text-lime-200 text-xs font-mono font-semibold mb-4 shadow-md">
         <span class="w-2 h-2 rounded-full bg-lime-300 animate-pulse"></span>
         <span>KHO LƯU TRỮ &amp; CHIA SẺ</span>
       </div>
 
-      <h1 class="text-5xl sm:text-7xl font-black tracking-tight text-slate-950 mb-4">didi</h1>
+      <h1 class="text-6xl sm:text-8xl font-black tracking-tight text-slate-950 mb-4 drop-shadow-sm">didi</h1>
 
       <div class="min-h-[3.5rem] flex items-center justify-center mb-7">
         <p class="text-xl sm:text-3xl font-extrabold text-slate-900"><span id="typewriter" class="typing-cursor"></span></p>
       </div>
 
-      <div class="flex flex-wrap justify-center gap-3.5 mb-9">
-        <button onclick="switchTab('ve-minh')" class="px-6 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-lime-200 text-sm sm:text-base font-extrabold shadow-xl cursor-pointer">Về mình</button>
-        <button onclick="switchTab('kho-tai-lieu')" class="px-6 py-3 rounded-2xl bg-white/90 hover:bg-white text-slate-950 border border-slate-900/20 text-sm sm:text-base font-extrabold shadow-lg cursor-pointer">Kho tài liệu</button>
+      <div class="flex flex-wrap justify-center gap-3.5 mb-10">
+        <button onclick="switchTab('ve-minh')" class="px-6 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-lime-200 text-sm sm:text-base font-extrabold shadow-xl hover:-translate-y-0.5 transition cursor-pointer">Về mình</button>
+        <button onclick="switchTab('kho-tai-lieu')" class="px-6 py-3 rounded-2xl bg-white/90 hover:bg-white text-slate-950 border border-slate-900/20 text-sm sm:text-base font-extrabold shadow-lg hover:-translate-y-0.5 transition cursor-pointer">Kho tài liệu</button>
       </div>
 
       <div class="w-full max-w-4xl rounded-2xl bg-slate-900/95 border border-orange-300/25 py-3 px-2 shadow-xl overflow-hidden">
@@ -108,42 +211,44 @@
     </section>
 
     <!-- TAB 2: VỀ MÌNH -->
-    <section id="tab-ve-minh" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-6 w-full">
-      <div class="rounded-3xl bg-slate-900/95 text-white border border-orange-300/25 p-5 sm:p-8 lg:p-10 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-        <div class="lg:col-span-7 flex flex-col justify-between space-y-5 order-2 lg:order-1">
-          <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
-            <div class="flex items-baseline gap-2">
-              <span class="text-2xl sm:text-3xl font-black">didi</span>
-              <span class="me-ai text-2xl sm:text-3xl">mê AI</span>
+    <section id="tab-ve-minh" class="hidden relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div class="lg:col-span-7 flex flex-col justify-between space-y-6 order-2 lg:order-1">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-baseline gap-2.5">
+              <span class="text-4xl sm:text-5xl font-black tracking-tight text-slate-950">didi</span>
+              <span class="me-ai-navy text-4xl sm:text-5xl">mê AI</span>
             </div>
-            <span id="about-badge" class="px-3 py-1 rounded-full bg-lime-300/15 border border-lime-300/30 text-lime-200 text-xs font-mono font-bold">01 / 04</span>
+            <span id="about-badge" class="px-3.5 py-1 rounded-full bg-slate-900 text-lime-200 text-xs font-mono font-bold shadow">01 / 04</span>
           </div>
 
-          <div id="about-viewport" class="min-h-[210px] flex flex-col justify-center"></div>
+          <div id="about-viewport" class="min-h-[210px] sm:min-h-[235px] flex flex-col justify-center"></div>
 
-          <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-white/10">
-            <div class="flex items-center gap-2.5">
-              <button onclick="switchTab('kho-tai-lieu')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-lime-300 via-yellow-300 to-orange-400 text-slate-950 text-xs sm:text-sm font-extrabold shadow cursor-pointer">
-                Kho tài liệu →
+          <div class="pt-3 border-t border-slate-900/15 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <button onclick="switchTab('kho-tai-lieu')" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-lime-200 text-xs sm:text-sm font-extrabold shadow-lg transition cursor-pointer">
+                Khám phá Kho tài liệu →
               </button>
-              <div class="inline-flex items-center rounded-xl bg-white/10 p-1">
-                <button onclick="stepAbout(-1)" class="w-8 h-8 rounded-lg hover:bg-white/15 text-lime-200 font-bold cursor-pointer">‹</button>
+              <div class="inline-flex items-center rounded-xl bg-white/75 backdrop-blur-sm border border-slate-900/15 p-1 shadow-sm">
+                <button onclick="stepAbout(-1)" aria-label="Trước" class="w-8 h-8 rounded-lg hover:bg-slate-900/10 text-slate-950 font-black cursor-pointer">‹</button>
                 <div id="about-dots" class="flex items-center gap-1.5 px-2"></div>
-                <button onclick="stepAbout(1)" class="w-8 h-8 rounded-lg hover:bg-white/15 text-lime-200 font-bold cursor-pointer">›</button>
+                <button onclick="stepAbout(1)" aria-label="Tiếp" class="w-8 h-8 rounded-lg hover:bg-slate-900/10 text-slate-950 font-black cursor-pointer">›</button>
               </div>
             </div>
+
             <div class="flex items-center gap-2 text-xs font-bold">
-              <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-orange-200">TikTok</a>
-              <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-orange-200">Facebook</a>
-              <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-orange-200">YouTube</a>
+              <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-white/75 hover:bg-white border border-slate-900/15 text-slate-950 transition">TikTok</a>
+              <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-white/75 hover:bg-white border border-slate-900/15 text-slate-950 transition">Facebook</a>
+              <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-white/75 hover:bg-white border border-slate-900/15 text-slate-950 transition">YouTube</a>
             </div>
           </div>
         </div>
 
-        <div class="lg:col-span-5 order-1 lg:order-2">
-          <div class="rounded-2xl overflow-hidden border-2 border-lime-300/45 shadow-2xl bg-slate-950">
-            <img src="./banner.png" alt="didi banner" class="w-full h-auto object-cover block" />
-          </div>
+        <div class="lg:col-span-5 order-1 lg:order-2 relative flex items-center justify-center">
+          <div class="aura-orb absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-tr from-orange-400/55 via-amber-200/65 to-lime-200/75 blur-2xl pointer-events-none"></div>
+          <span class="absolute -top-4 right-4 text-7xl sm:text-8xl font-black text-slate-950/[0.07] select-none pointer-events-none">didi</span>
+          <canvas id="portrait-canvas" class="cutout-portrait relative z-10 max-h-[330px] sm:max-h-[420px] w-auto object-contain"></canvas>
+          <img id="portrait-source" src="./avatar.png" alt="Xuân Duy - didi" class="hidden" onload="renderCutoutPortrait()" onerror="fallbackToBanner()" />
         </div>
       </div>
     </section>
@@ -153,7 +258,7 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <h2 class="text-2xl sm:text-4xl font-black text-slate-950">Kho tài liệu didi</h2>
-          <p class="text-sm sm:text-base text-slate-900/85 mt-1">Tìm kiếm, xem trước hoặc tải xuống tài liệu, prompt AI và kinh nghiệm thực tế.</p>
+          <p class="text-sm sm:text-base text-slate-900/85 mt-1">Xem trước trực tuyến hoặc tải xuống tài liệu, prompt AI và kinh nghiệm thực tế.</p>
         </div>
         <button onclick="loadAllData(true)" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-slate-900 text-lime-200 text-xs font-bold shadow cursor-pointer">↻ Làm mới dữ liệu</button>
       </div>
@@ -179,15 +284,31 @@
     </section>
   </main>
 
+  <!-- NÚT NỔI LIÊN HỆ ZALO BAY + LUỒNG SÁNG ĐA SẮC CHẠY QUANH VIỀN + ẨN KHI CHẠM CHÂN TRANG -->
+  <div id="floating-zalo-cta" class="fixed bottom-5 right-5 z-40">
+    <div class="zalo-float-wrap">
+      <a id="zalo-direct-link" href="https://zalo.me/0389389783" target="_blank" rel="noopener noreferrer" class="zalo-glow-btn">
+        <span class="zalo-glow-inner">
+          <span class="w-7 h-7 rounded-full bg-gradient-to-br from-lime-300 via-yellow-300 to-orange-400 text-slate-950 font-black text-xs flex items-center justify-center shadow shrink-0">
+            Zalo
+          </span>
+          <span class="text-xs sm:text-sm font-extrabold whitespace-nowrap">Liên hệ Zalo DiDi</span>
+        </span>
+      </a>
+    </div>
+  </div>
+
   <!-- FOOTER -->
-  <footer class="bg-lime-200/85 border-t border-slate-900/15 py-4 px-4 sm:px-6">
+  <footer id="site-footer" class="relative z-10 bg-lime-200/85 backdrop-blur-md border-t border-slate-900/15 py-4 px-4 sm:px-6">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-950">
       <p>DiDi lưu trữ và chia sẻ tài liệu © 2026 chia sẻ kinh nghiệm dùng AI cho mọi người.</p>
-      <button onclick="openModal('zalo-modal')" class="px-3.5 py-1.5 rounded-full bg-slate-900 text-lime-200 text-xs font-bold cursor-pointer">Liên hệ Zalo DiDi</button>
+      <a id="footer-zalo-link" href="https://zalo.me/0389389783" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-lime-200 text-xs font-bold transition">
+        Liên hệ Zalo DiDi →
+      </a>
     </div>
   </footer>
 
-  <!-- MODAL XEM CHI TIẾT TÀI LIỆU -->
+  <!-- MODAL XEM TRƯỚC & TẢI TÀI LIỆU (TINH GỌN) -->
   <div id="detail-modal" class="modal-bg fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
     <div class="w-full max-w-3xl rounded-3xl bg-slate-950 border border-orange-300/30 text-white shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
       <div class="h-1.5 bg-gradient-to-r from-lime-300 via-yellow-300 to-orange-400"></div>
@@ -203,18 +324,17 @@
           </div>
           <button onclick="closeModal('detail-modal')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-bold cursor-pointer">✕</button>
         </div>
+
         <p id="m-desc" class="text-sm text-slate-300 leading-relaxed"></p>
-        <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
-          <div class="text-xs font-mono text-lime-200 mb-2">ĐIỂM CHÍNH NỔI BẬT</div>
-          <ul id="m-hl" class="space-y-1 text-sm text-slate-200"></ul>
-        </div>
+
         <div id="m-preview" class="hidden space-y-1.5">
-          <div class="text-xs font-mono text-orange-300">XEM TRƯỚC TRỰC TUYẾN</div>
-          <iframe id="m-iframe" src="" class="w-full h-72 rounded-2xl border border-white/15 bg-slate-900"></iframe>
+          <div class="text-xs font-mono text-orange-300">XEM TRƯỚC TÀI LIỆU</div>
+          <iframe id="m-iframe" src="" class="w-full h-80 rounded-2xl border border-white/15 bg-slate-900"></iframe>
         </div>
+
         <div class="pt-3 border-t border-white/10 flex justify-end gap-2.5">
-          <button onclick="closeModal('detail-modal')" class="px-4 py-2 rounded-xl bg-white/10 text-sm font-bold cursor-pointer">Đóng</button>
-          <button onclick="triggerDownload(activeDocId)" class="px-5 py-2 rounded-xl bg-gradient-to-r from-lime-300 to-orange-400 text-slate-950 text-sm font-extrabold cursor-pointer">↓ Tải tài liệu xuống</button>
+          <button onclick="closeModal('detail-modal')" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-bold cursor-pointer">Đóng</button>
+          <button onclick="triggerDownload(activeDocId)" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-lime-300 to-orange-400 text-slate-950 text-sm font-extrabold shadow-lg cursor-pointer">↓ Tải tài liệu xuống</button>
         </div>
       </div>
     </div>
@@ -241,25 +361,6 @@
     </div>
   </div>
 
-  <!-- MODAL ZALO -->
-  <div id="zalo-modal" class="modal-bg fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="w-full max-w-md rounded-3xl bg-slate-950 border border-orange-300/30 text-white p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-extrabold">Zalo DIDI</h3>
-        <button onclick="closeModal('zalo-modal')" class="px-3 py-1 rounded-xl bg-white/10 text-sm font-bold cursor-pointer">✕</button>
-      </div>
-      <p class="text-sm text-slate-300">Kết nốiqua Zalo</p>
-      <div class="p-3.5 rounded-2xl bg-white/5 border border-white/15 flex items-center justify-between">
-        <span id="zalo-num" class="font-mono font-bold text-lime-300">0900 000 000</span>
-        <button onclick="copyZalo()" class="px-3 py-1.5 rounded-lg bg-white/10 text-xs font-bold cursor-pointer">Sao chép</button>
-      </div>
-      <div class="flex justify-end gap-2">
-        <button onclick="closeModal('zalo-modal')" class="px-4 py-2 rounded-xl bg-white/10 text-sm font-bold cursor-pointer">Đóng</button>
-        <a href="https://zalo.me/0389389783" target="_blank" rel="noopener noreferrer" class="px-5 py-2 rounded-xl bg-gradient-to-r from-lime-300 to-orange-400 text-slate-950 text-sm font-extrabold">Mở Zalo</a>
-      </div>
-    </div>
-  </div>
-
   <!-- MODAL THÊM TÀI LIỆU (ADMIN) -->
   <div id="add-modal" class="modal-bg fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
     <div class="w-full max-w-lg rounded-3xl bg-slate-950 border border-orange-300/30 text-white shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
@@ -269,7 +370,7 @@
           <h3 class="text-lg font-extrabold">Thêm tài liệu vào kho didi</h3>
           <button type="button" onclick="closeModal('add-modal')" class="px-3 py-1 rounded-xl bg-white/10 text-sm font-bold cursor-pointer">✕</button>
         </div>
-        <input required name="secret" type="password" placeholder="🔑 Nhập mã bí mật *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-lime-300/40 text-sm text-white" />
+        <input required name="secret" type="password" placeholder="🔑 Nhập mã bí mật quản trị *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-lime-300/40 text-sm text-white" />
         <input required name="title" type="text" placeholder="Tên tài liệu *" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white" />
         <div class="grid grid-cols-2 gap-3">
           <select name="category" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-sm text-white">
@@ -301,13 +402,14 @@
 
   <script>
     // =========================================================================
-    // Ở Đây có HuynhGiaFamily
+    // ở đây có HuynhGiaFamily
     // =========================================================================
     const CONFIG = {
       SHEET_DOCS_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR1cQUzeATGQbL26nSaw6INioI7QItqx9miVa8T0bqhl4LAdQ1WvrZkeBY1LXrNIJWZXnWnDExAa6Dd/pub?gid=0&single=true&output=csv',
       SHEET_ABOUT_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR1cQUzeATGQbL26nSaw6INioI7QItqx9miVa8T0bqhl4LAdQ1WvrZkeBY1LXrNIJWZXnWnDExAa6Dd/pub?gid=842240646&single=true&output=csv',
       SHEET_IDEA_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR1cQUzeATGQbL26nSaw6INioI7QItqx9miVa8T0bqhl4LAdQ1WvrZkeBY1LXrNIJWZXnWnDExAa6Dd/pub?gid=622637058&single=true&output=csv',
-      APPS_SCRIPT_URL: 'AKfycby6Qk6KjRimqUMXWI-wGCy7WlMDEGztHkGGL_O4TkDg2_PLuSWxtvDf5pZCdfR3LN52'
+      APPS_SCRIPT_URL: 'AKfycby6Qk6KjRimqUMXWI-wGCy7WlMDEGztHkGGL_O4TkDg2_PLuSWxtvDf5pZCdfR3LN52',
+      ZALO_URL: 'https://zalo.me/0389389783'
     };
 
     const TOOLS = ['Gemini', 'Antigravity', 'VS Code', 'ChatGPT', 'Claude Code', 'Cursor IDE', 'Windsurf', 'Perplexity', 'Midjourney', 'NotebookLM', 'Vibe Coding'];
@@ -317,15 +419,14 @@
     let docs = [{
       id: 'sample-1', title: 'Bộ Prompt AI Thực Chiến Cho Công Việc Hằng Ngày', category: 'Prompt AI',
       format: 'Markdown (.md)', description: 'Tổng hợp mẫu prompt chuẩn hóa công việc văn phòng, tóm tắt báo cáo và kiểm tra logic nhanh.',
-      highlights: ['Chia vai trò, ngữ cảnh, mục tiêu rõ ràng', 'Dễ áp dụng ngay trên Gemini và ChatGPT'],
       fileId: '', url: 'https://cuongmeai.com/', tags: ['Prompt AI', 'Thực chiến'], downloads: 120, createdAt: Date.now()
     }];
 
     let slides = [
-      { nhan: '01 / CÂU CHUYỆN', tieuDe: 'Từ tò mò công nghệ đến hành trình mê AI mỗi ngày', noiDung: 'Mình lập không gian didi để lưu giữ những trải nghiệm thực tế khi ứng dụng AI vào công việc hằng ngày — chỉ giữ lại những gì làm được thật.', diemNhan: [] },
-      { nhan: '02 / TƯ DUY LÀM VIỆC', tieuDe: 'Tối ưu quy trình & Vibe Code nhanh gọn', noiDung: 'Thay vì lặp lại thao tác thủ công, mình dùng AI để chuẩn hóa tài liệu, tự động hóa Google Sheets và dựng các ứng dụng nhỏ phục vụ công việc.', diemNhan: [] },
-      { nhan: '03 / SẢN PHẨM THỰC TẾ', tieuDe: 'Các ứng dụng nhỏ đã triển khai', noiDung: 'Những công cụ được xây dựng từ chính nhu cầu công việc hằng ngày:', diemNhan: ['Ứng dụng nhắc việc & quản lý đầu việc hằng ngày', 'Hỗ trợ văn phòng — Tóm tắt & chuẩn hóa văn bản', 'Kho tài liệu didi — Chia sẻ miễn phí cho cộng đồng'] },
-      { nhan: '04 / CHIA SẺ CỘNG ĐỒNG', tieuDe: 'Kho lưu trữ mở dành cho mọi người', noiDung: 'Mọi bộ prompt và tài liệu chọn lọc đều nằm gọn trong Kho tài liệu. Mời bạn ghé xem và tải về sử dụng nhé!', diemNhan: [] }
+      { nhan: '01 / CÂU CHUYỆN', tieuDe: 'Từ tò mò công nghệ đến hành trình mê AI mỗi ngày', noiDung: 'Mình lập không gian didi để lưu giữ những trải nghiệm thực tế khi ứng dụng AI vào công việc hằng ngày — không lý thuyết sáo rỗng, chỉ giữ lại những gì làm được thật.', diemNhan: [] },
+      { nhan: '02 / TƯ DUY LÀM VIỆC', tieuDe: 'Tối ưu quy trình & Vibe Code nhanh gọn', noiDung: 'Thay vì lặp lại thao tác thủ công, mình dùng AI để chuẩn hóa tài liệu, tự động hóa Google Sheets và dựng các ứng dụng nhỏ phục vụ đúng nhu cầu công việc.', diemNhan: [] },
+      { nhan: '03 / SẢN PHẨM THỰC TẾ', tieuDe: 'Các ứng dụng nhỏ đã triển khai', noiDung: 'Những công cụ được xây dựng từ chính bài toán công việc hằng ngày:', diemNhan: ['Ứng dụng nhắc việc & quản lý đầu việc hằng ngày', 'Hỗ trợ văn phòng — Tóm tắt & chuẩn hóa văn bản', 'Kho tài liệu didi — Chia sẻ miễn phí cho cộng đồng'] },
+      { nhan: '04 / CHIA SẺ CỘNG ĐỒNG', tieuDe: 'Kho lưu trữ mở dành cho tất cả mọi người', noiDung: 'Mọi bộ prompt và tài liệu chọn lọc đều được sắp xếp gọn gàng trong Kho tài liệu. Mời bạn ghé xem, tải về sử dụng và kết nối cùng mình nhé!', diemNhan: [] }
     ];
 
     let ideaData = null, activeCat = 'Tất cả', activeDocId = null, slideIdx = 0;
@@ -337,6 +438,154 @@
     function getDriveId(u) {
       const m = String(u || '').match(/\/d\/([a-zA-Z0-9_-]+)|[?&]id=([a-zA-Z0-9_-]+)/);
       return m ? (m[1] || m[2]) : '';
+    }
+
+    // Tự động tách nền trắng avatar.png để đứng nổi lên nền web
+    function renderCutoutPortrait() {
+      const img = document.getElementById('portrait-source');
+      const canvas = document.getElementById('portrait-canvas');
+      if (!img || !canvas || !img.naturalWidth) return;
+
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+
+      try {
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const data = imgData.data;
+        const w = canvas.width, h = canvas.height;
+        const visited = new Uint8Array(w * h);
+        const stack = [];
+        const isNearWhite = (idx) => data[idx] > 236 && data[idx + 1] > 236 && data[idx + 2] > 236;
+
+        for (let x = 0; x < w; x++) stack.push(x, (h - 1) * w + x);
+        for (let y = 0; y < h; y++) stack.push(y * w, y * w + (w - 1));
+
+        while (stack.length > 0) {
+          const pos = stack.pop();
+          if (visited[pos]) continue;
+          visited[pos] = 1;
+          const pIdx = pos * 4;
+          if (isNearWhite(pIdx)) {
+            data[pIdx + 3] = 0;
+            const x = pos % w, y = (pos - x) / w;
+            if (x > 0 && !visited[pos - 1]) stack.push(pos - 1);
+            if (x < w - 1 && !visited[pos + 1]) stack.push(pos + 1);
+            if (y > 0 && !visited[pos - w]) stack.push(pos - w);
+            if (y < h - 1 && !visited[pos + w]) stack.push(pos + w);
+          }
+        }
+        ctx.putImageData(imgData, 0, 0);
+      } catch (e) {
+        canvas.style.mixBlendMode = 'multiply';
+      }
+    }
+
+    function fallbackToBanner() {
+      const canvas = document.getElementById('portrait-canvas');
+      if (canvas) {
+        canvas.outerHTML = '<img src="./banner.png" alt="didi" class="rounded-2xl shadow-2xl max-h-[340px] w-auto object-cover" />';
+      }
+    }
+
+    // Hiệu ứng điểm sáng chớp nháy & vệt sao băng lướt qua
+    function initEffectsCanvas() {
+      const canvas = document.getElementById('fx-canvas');
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, stars = [], streaks = [];
+      const mouse = { x: null, y: null };
+
+      window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+      window.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        const count = Math.min(75, Math.floor((w * h) / 18000));
+        const palette = ['rgba(255,255,255,', 'rgba(251,146,60,', 'rgba(15,23,42,', 'rgba(217,249,157,'];
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * w, y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45,
+          r: Math.random() * 2.4 + 1.2, phase: Math.random() * Math.PI * 2,
+          speed: 0.03 + Math.random() * 0.04,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        }));
+      }
+
+      function spawnStreak() {
+        streaks.push({
+          x: Math.random() * w * 0.8, y: Math.random() * h * 0.4,
+          vx: 7 + Math.random() * 5, vy: 3 + Math.random() * 2.5,
+          len: 90 + Math.random() * 80, life: 1
+        });
+      }
+      setInterval(spawnStreak, 3200);
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.x += s.vx; s.y += s.vy; s.phase += s.speed;
+          if (s.x < 0 || s.x > w) s.vx *= -1;
+          if (s.y < 0 || s.y > h) s.vy *= -1;
+
+          const alpha = 0.35 + 0.65 * Math.abs(Math.sin(s.phase));
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.color + alpha.toFixed(2) + ')'; ctx.fill();
+
+          for (let j = i + 1; j < stars.length; j++) {
+            const m = stars[j], dist = Math.hypot(m.x - s.x, m.y - s.y);
+            if (dist < 120) {
+              ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = `rgba(15, 23, 42, ${0.14 * (1 - dist / 120)})`;
+              ctx.lineWidth = 0.85; ctx.stroke();
+            }
+          }
+          if (mouse.x !== null) {
+            const md = Math.hypot(mouse.x - s.x, mouse.y - s.y);
+            if (md < 140) {
+              ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(mouse.x, mouse.y);
+              ctx.strokeStyle = `rgba(251, 146, 60, ${0.35 * (1 - md / 140)})`;
+              ctx.lineWidth = 1.1; ctx.stroke();
+            }
+          }
+        }
+
+        for (let k = streaks.length - 1; k >= 0; k--) {
+          const st = streaks[k];
+          st.x += st.vx; st.y += st.vy; st.life -= 0.016;
+          if (st.life <= 0 || st.x > w + 100 || st.y > h + 100) { streaks.splice(k, 1); continue; }
+          const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * 0.45);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${st.life})`);
+          grad.addColorStop(0.4, `rgba(251, 146, 60, ${st.life * 0.7})`);
+          grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.beginPath(); ctx.moveTo(st.x, st.y); ctx.lineTo(st.x - st.len, st.y - st.len * 0.45);
+          ctx.strokeStyle = grad; ctx.lineWidth = 2.2; ctx.stroke();
+          ctx.beginPath(); ctx.arc(st.x, st.y, 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${st.life})`; ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+      window.addEventListener('resize', resize);
+      resize(); spawnStreak(); draw();
+    }
+
+    // Tự động ẩn nút Zalo nổi khi lướt chạm tới chân trang (Footer)
+    function initZaloFooterObserver() {
+      const cta = document.getElementById('floating-zalo-cta');
+      const footer = document.getElementById('site-footer');
+      if (!cta || !footer) return;
+      const checkFooter = () => {
+        const footerRect = footer.getBoundingClientRect();
+        const ctaRect = cta.getBoundingClientRect();
+        const overlapping = footerRect.top <= window.innerHeight && footerRect.top <= ctaRect.bottom + 14;
+        const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 20;
+        cta.classList.toggle('hidden-at-footer', overlapping || atBottom);
+      };
+      window.addEventListener('scroll', checkFooter, { passive: true });
+      window.addEventListener('resize', checkFooter);
+      checkFooter();
     }
 
     function parseCSV(txt) {
@@ -384,7 +633,6 @@
               category: (r[2] || 'Prompt AI').trim(),
               format: (r[3] || 'Tài liệu').trim(),
               description: (r[4] || '').trim(),
-              highlights: (r[5] || '').split('|').map(x => x.trim()).filter(Boolean),
               fileId: fid,
               url: fid ? `https://drive.google.com/uc?export=download&id=${fid}` : (r[7] || '').trim(),
               tags: (r[8] || 'didi').split(',').map(x => x.trim()).filter(Boolean),
@@ -431,7 +679,9 @@
       });
       document.getElementById('nav-ve-minh').classList.toggle('underline', tab === 've-minh');
       document.getElementById('nav-kho-tai-lieu').classList.toggle('underline', tab === 'kho-tai-lieu');
+      history.replaceState(null, '', `#${tab}`);
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => window.dispatchEvent(new Event('scroll')), 120);
     }
 
     function renderSlide(idx) {
@@ -439,15 +689,15 @@
       const s = slides[slideIdx];
       document.getElementById('about-badge').textContent = `${String(slideIdx + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')} • ${s.nhan}`;
       document.getElementById('about-dots').innerHTML = slides.map((_, i) =>
-        `<button onclick="renderSlide(${i})" class="h-2 rounded-full transition-all cursor-pointer ${i === slideIdx ? 'w-5 bg-lime-300' : 'w-2 bg-white/30'}"></button>`
+        `<button onclick="renderSlide(${i})" class="h-2 rounded-full transition-all cursor-pointer ${i === slideIdx ? 'w-6 bg-slate-950' : 'w-2 bg-slate-950/25'}"></button>`
       ).join('');
-      const hlHtml = s.diemNhan.length ? `<div class="space-y-2 pt-2">${s.diemNhan.map(x =>
-        `<div class="rounded-xl bg-white/5 border border-orange-300/25 px-3.5 py-2 text-xs sm:text-sm flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-lime-300"></span><span>${esc(x)}</span></div>`
+      const hlHtml = s.diemNhan.length ? `<div class="space-y-2.5 pt-2">${s.diemNhan.map(x =>
+        `<div class="flex items-start gap-2.5 text-sm sm:text-base font-semibold text-slate-900"><span class="mt-1.5 w-2 h-2 rounded-full bg-orange-600 shrink-0"></span><span>${esc(x)}</span></div>`
       ).join('')}</div>` : '';
       document.getElementById('about-viewport').innerHTML = `
-        <div class="slide-anim space-y-3">
-          <h3 class="text-2xl sm:text-3xl font-black text-lime-200 leading-tight">${esc(s.tieuDe)}</h3>
-          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">${esc(s.noiDung)}</p>
+        <div class="story-anim space-y-4">
+          <h3 class="text-2xl sm:text-4xl font-black text-slate-950 leading-tight">${esc(s.tieuDe)}</h3>
+          <p class="text-base sm:text-lg text-slate-900/90 leading-relaxed font-medium border-l-4 border-slate-950 pl-4">${esc(s.noiDung)}</p>
           ${hlHtml}
         </div>`;
     }
@@ -491,8 +741,8 @@
           <div class="pt-3.5 border-t border-white/10 flex items-center justify-between" onclick="event.stopPropagation()">
             <span class="text-xs text-slate-400">${d.downloads.toLocaleString('vi-VN')} lượt tải</span>
             <div class="flex gap-2">
+              <button onclick="openDetail('${esc(d.id)}')" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold cursor-pointer">Xem trước</button>
               <button onclick="triggerDownload('${esc(d.id)}')" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-lime-300 to-orange-400 text-slate-950 text-xs font-extrabold cursor-pointer">Tải xuống</button>
-              <button onclick="openDetail('${esc(d.id)}')" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold cursor-pointer">Chi tiết</button>
             </div>
           </div>
         </article>
@@ -521,11 +771,15 @@
       document.getElementById('m-dl').textContent = `${d.downloads.toLocaleString('vi-VN')} lượt tải`;
       document.getElementById('m-title').textContent = d.title;
       document.getElementById('m-desc').textContent = d.description;
-      const hls = d.highlights.length ? d.highlights : ['Tài liệu chọn lọc từ kho didi'];
-      document.getElementById('m-hl').innerHTML = hls.map(h => `<li>• ${esc(h)}</li>`).join('');
+
       const pv = document.getElementById('m-preview'), ifr = document.getElementById('m-iframe');
-      if (d.fileId) { ifr.src = `https://drive.google.com/file/d/${d.fileId}/preview`; pv.classList.remove('hidden'); }
-      else { ifr.src = ''; pv.classList.add('hidden'); }
+      if (d.fileId) {
+        ifr.src = `https://drive.google.com/file/d/${d.fileId}/preview`;
+        pv.classList.remove('hidden');
+      } else {
+        ifr.src = '';
+        pv.classList.add('hidden');
+      }
       openModal('detail-modal');
     }
 
@@ -564,12 +818,6 @@
       } else {
         toast('Tài liệu này chưa có đường dẫn tải hợp lệ.');
       }
-    }
-
-    function copyZalo() {
-      const num = document.getElementById('zalo-num').textContent.trim();
-      navigator.clipboard?.writeText(num);
-      toast(`Đã sao chép Zalo: ${num}`);
     }
 
     function fileToBase64(file) {
@@ -657,6 +905,15 @@
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
+      // Gán link Zalo trực tiếp từ CONFIG cho cả nút nổi và chân trang
+      if (CONFIG.ZALO_URL) {
+        document.getElementById('zalo-direct-link').href = CONFIG.ZALO_URL;
+        document.getElementById('footer-zalo-link').href = CONFIG.ZALO_URL;
+      }
+
+      initEffectsCanvas();
+      initZaloFooterObserver();
+
       const pills = TOOLS.map(t => `<span class="px-3.5 py-1.5 rounded-xl bg-white/10 border border-lime-300/25 text-xs sm:text-sm font-mono font-bold text-lime-200 shrink-0">• ${esc(t)}</span>`).join('');
       document.getElementById('marquee-track').innerHTML = `<div class="flex gap-3 pr-3">${pills}</div><div class="flex gap-3 pr-3">${pills}</div>`;
 
@@ -666,9 +923,24 @@
       renderDocs();
       await loadAllData(false);
 
-      ['detail-modal', 'idea-modal', 'zalo-modal', 'add-modal'].forEach(id => {
+      // Tự động chạy câu chuyện trang Về mình (dừng khi rê chuột vào)
+      let aboutHover = false;
+      const aboutArea = document.getElementById('tab-ve-minh');
+      aboutArea?.addEventListener('mouseenter', () => { aboutHover = true; });
+      aboutArea?.addEventListener('mouseleave', () => { aboutHover = false; });
+      setInterval(() => {
+        if (!document.getElementById('tab-ve-minh').classList.contains('hidden') && !aboutHover) stepAbout(1);
+      }, 6500);
+
+      ['detail-modal', 'idea-modal', 'add-modal'].forEach(id => {
         document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) closeModal(id); });
       });
+      window.addEventListener('keydown', e => {
+        if (e.key === 'Escape') ['detail-modal', 'idea-modal', 'add-modal'].forEach(closeModal);
+      });
+
+      const currentHash = window.location.hash.replace('#', '');
+      if (['ve-minh', 'kho-tai-lieu'].includes(currentHash)) switchTab(currentHash);
     });
   </script>
 </body>
