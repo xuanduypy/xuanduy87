@@ -894,41 +894,52 @@
     async function submitNewDoc(e) {
       e.preventDefault();
       if (!CONFIG.APPS_SCRIPT_URL || CONFIG.APPS_SCRIPT_URL.startsWith('DAN_LINK')) {
-        return toast('Vui lòng dán link Apps Script vào CONFIG trước!');
+        return toast('Chưa dán link Apps Script vào CONFIG!');
       }
       const btn = document.getElementById('save-btn');
-      btn.disabled = true; btn.textContent = 'Đang xử lý...';
+      btn.disabled = true; btn.textContent = 'Đang tải lên...';
 
       try {
         const fd = new FormData(e.target);
         const file = document.getElementById('file-picker').files[0];
-        let fileBase64 = '', fileName = '', mimeType = '';
+        let fileBase64 = '', fileName = '', mimeType = '', autoFormat = 'Liên kết';
+
         if (file) {
-          if (file.size > 20 * 1024 * 1024) throw new Error('File vượt quá 20MB, vui lòng tải lên Drive rồi dán link.');
+          if (file.size > 20 * 1024 * 1024) throw new Error('File lớn hơn 20MB, hãy up lên Drive rồi dán link.');
           fileBase64 = await fileToBase64(file);
           fileName = file.name;
           mimeType = file.type || 'application/octet-stream';
+          const ext = fileName.split('.').pop().toUpperCase();
+          autoFormat = ext && ext.length <= 5 ? ext : 'Tài liệu';
         }
+
         const urlInput = (fd.get('url') || '').toString().trim();
+        const category = fd.get('category') || 'Prompt AI';
         const payload = {
           action: 'upload_and_save',
           secret: fd.get('secret'),
           title: fd.get('title'),
-          category: fd.get('category'),
-          format: fd.get('format'),
-          description: fd.get('description'),
-          highlights: fd.get('highlights'),
-          tags: fd.get('tags'),
+          category: category,
+          format: autoFormat,
+          description: (fd.get('description') || '').toString().trim() || `Tài liệu chọn lọc chuyên mục ${category}.`,
+          highlights: '',
+          tags: category,
           url: urlInput,
           fileId: getDriveId(urlInput),
           fileBase64, fileName, mimeType
         };
 
         const res = await fetch(CONFIG.APPS_SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) });
-        const result = await res.json();
+        const rawText = await res.text();
+        let result;
+        try {
+          result = JSON.parse(rawText);
+        } catch (_) {
+          throw new Error('Apps Script chưa mở quyền "Bất kỳ ai (Anyone)" hoặc sai link /exec.');
+        }
         if (!result.success) throw new Error(result.message || 'Lưu thất bại.');
 
-        toast('Đã lưu và đăng tải tài liệu thành công!');
+        toast('Đăng tải thành công!');
         e.target.reset();
         closeModal('add-modal');
         switchTab('kho-tai-lieu');
@@ -936,7 +947,7 @@
       } catch (err) {
         toast(err.message || 'Có lỗi xảy ra khi đăng tải.');
       } finally {
-        btn.disabled = false; btn.textContent = 'Lưu & Đăng tải';
+        btn.disabled = false; btn.textContent = 'Đăng tải ngay';
       }
     }
 
