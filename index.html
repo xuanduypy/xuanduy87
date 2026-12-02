@@ -3,63 +3,117 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>didi — Kho lưu trữ trực tuyến</title>
-  <link rel="icon" type="image/png" href="./favicon.png?v=2" />
-  <meta property="og:title" content="didi — Kho lưu trữ trực tuyến" />
+  <title>didi — Kho lưu trữ & chia sẻ tài liệu AI</title>
+  <link rel="icon" type="image/png" href="./favicon.png?v=3" />
+  <meta property="og:title" content="didi — Kho lưu trữ & chia sẻ tài liệu AI" />
   <meta property="og:description" content="Kho lưu trữ tài liệu, prompt AI thực chiến, công cụ vibe code và kinh nghiệm ứng dụng AI." />
   <meta property="og:image" content="./banner.png" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Fraunces:ital,wght@1,900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Fraunces:ital,opsz,wght@1,9..144,800;1,9..144,900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     /* Bảng màu 60% Vàng chanh - 30% Cam đào - 10% Xanh Navy đậm */
     body {
       font-family: 'Be Vietnam Pro', sans-serif;
       color: #0f172a;
       background:
-        radial-gradient(circle at 15% 20%, rgba(236, 252, 203, 0.95) 0%, transparent 45%),
-        radial-gradient(circle at 55% 18%, rgba(217, 249, 157, 0.85) 0%, transparent 50%),
-        radial-gradient(circle at 85% 80%, rgba(251, 146, 60, 0.55) 0%, transparent 52%),
-        linear-gradient(132deg, #ecfccb 0%, #d9f99d 35%, #fef08a 60%, #fdba74 85%, #fb923c 100%);
+        radial-gradient(circle at 12% 18%, rgba(236, 252, 203, 0.96) 0%, transparent 45%),
+        radial-gradient(circle at 55% 15%, rgba(217, 249, 157, 0.88) 0%, transparent 50%),
+        radial-gradient(circle at 86% 78%, rgba(251, 146, 60, 0.58) 0%, transparent 55%),
+        linear-gradient(132deg, #ecfccb 0%, #d9f99d 34%, #fef08a 60%, #fdba74 85%, #fb923c 100%);
       background-attachment: fixed;
       overflow-x: hidden;
     }
     .font-mono { font-family: 'JetBrains Mono', monospace; }
 
-    .me-ai-navy {
+    /* Typography điểm nhấn nghệ thuật (phong cách editorial hiện đại) */
+    .display-serif {
       font-family: 'Fraunces', serif;
       font-style: italic;
       font-weight: 900;
-      background: linear-gradient(90deg, #0f172a 0%, #1e293b 55%, #c2410c 100%);
+      letter-spacing: -0.02em;
+      background: linear-gradient(110deg, #0f172a 0%, #1e293b 50%, #c2410c 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .glass-header {
       background: rgba(236, 252, 203, 0.82);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(15, 23, 42, 0.12);
     }
 
-    .doc-card {
-      background: linear-gradient(145deg, #0f172a, #1e293b);
-      border: 1px solid rgba(254, 215, 170, 0.28);
-      color: #f8fafc;
-      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    /* Hệ thống Nút Bấm Hiện Đại (Shimmer + Nổi Khối) */
+    .btn-primary-modern {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ecfccb;
+      border: 1px solid rgba(254, 215, 170, 0.35);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
     }
-    .doc-card:hover {
-      transform: translateY(-4px);
-      border-color: #d9f99d;
-      box-shadow: 0 20px 36px -10px rgba(15, 23, 42, 0.55);
+    .btn-primary-modern::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -120%;
+      width: 80%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(217, 249, 157, 0.28), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.55s ease;
+    }
+    .btn-primary-modern:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 30px -8px rgba(15, 23, 42, 0.7), 0 0 0 2px rgba(217, 249, 157, 0.5);
+    }
+    .btn-primary-modern:hover::after { left: 150%; }
+
+    .btn-secondary-modern {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      color: #0f172a;
+      border: 1.5px solid rgba(15, 23, 42, 0.2);
+      box-shadow: 0 10px 20px -8px rgba(15, 23, 42, 0.18);
+      transition: all 0.22s ease;
+    }
+    .btn-secondary-modern:hover {
+      background: #ffffff;
+      border-color: #0f172a;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px -8px rgba(15, 23, 42, 0.28);
     }
 
+    /* Thẻ tài liệu Xanh Navy tương phản cao */
+    .doc-card {
+      background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+      border: 1px solid rgba(254, 215, 170, 0.25);
+      color: #f8fafc;
+      box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.45);
+      transition: transform .25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .25s ease, border-color .25s ease;
+    }
+    .doc-card:hover {
+      transform: translateY(-5px);
+      border-color: #d9f99d;
+      box-shadow: 0 24px 40px -12px rgba(15, 23, 42, 0.65);
+    }
+
+    /* Hào quang thở phía sau chân dung & trang chủ */
     @keyframes auraBreathe {
-      0%, 100% { transform: scale(1) translateY(0); opacity: 0.72; }
-      50% { transform: scale(1.07) translateY(-6px); opacity: 0.95; }
+      0%, 100% { transform: scale(1) translateY(0); opacity: 0.78; }
+      50% { transform: scale(1.06) translateY(-8px); opacity: 1; }
     }
     .aura-orb { animation: auraBreathe 5.5s ease-in-out infinite; }
 
-    .typing-cursor::after { content: "|"; animation: blink .8s infinite; margin-left: 2px; }
+    /* Chân dung tách nền lớn hòa tan mượt phần vai/ngực vào nền */
+    .hero-portrait {
+      filter: drop-shadow(0 24px 36px rgba(15, 23, 42, 0.28));
+      -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-portrait:hover { transform: scale(1.02); }
+
+    .typing-cursor::after { content: "|"; animation: blink .8s infinite; margin-left: 3px; color: #c2410c; }
     @keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
 
     @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
@@ -72,22 +126,21 @@
     }
     .story-anim { animation: storyReveal .55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-    .cutout-portrait {
-      filter: drop-shadow(0 20px 28px rgba(15, 23, 42, 0.24));
-      -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
-      mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
-    }
-
     /* =====================================================================
-       NÚT LIÊN HỆ ZALO BAY NỔI + LUỒNG ÁNH SÁNG ĐA SẮC CHẠY QUANH VIỀN
+       NÚT LIÊN HỆ ZALO NỔI BẬT (3D FLOATING + LUỒNG ÁNH SÁNG ĐA SẮC XOAY QUANH)
        ===================================================================== */
     @keyframes zaloFloat {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
+      50% { transform: translateY(-8px); }
     }
     @keyframes spinBorder {
       0% { transform: translate(-50%, -50%) rotate(0deg); }
       100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(1.35); opacity: 0; }
+      100% { transform: scale(1.35); opacity: 0; }
     }
     .zalo-float-wrap {
       animation: zaloFloat 3.2s ease-in-out infinite;
@@ -95,33 +148,39 @@
     .zalo-glow-btn {
       position: relative;
       display: inline-flex;
-      padding: 2.5px;
+      padding: 3px;
       border-radius: 9999px;
       overflow: hidden;
-      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.45), 0 0 18px rgba(251, 146, 60, 0.45);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow:
+        0 16px 32px -6px rgba(15, 23, 42, 0.6),
+        0 0 24px rgba(251, 146, 60, 0.55),
+        0 0 12px rgba(217, 249, 157, 0.65);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
     }
     .zalo-glow-btn:hover {
-      transform: scale(1.05);
-      box-shadow: 0 16px 34px -6px rgba(15, 23, 42, 0.6), 0 0 26px rgba(217, 249, 157, 0.8);
+      transform: scale(1.06);
+      box-shadow:
+        0 20px 38px -6px rgba(15, 23, 42, 0.75),
+        0 0 32px rgba(217, 249, 157, 0.9);
     }
     .zalo-glow-btn::before {
       content: "";
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 240%;
-      height: 450%;
+      width: 260%;
+      height: 500%;
       background: conic-gradient(
         from 0deg,
         #d9f99d,
         #fde047,
         #fb923c,
+        #0068ff,
         #38bdf8,
         #f472b6,
         #d9f99d
       );
-      animation: spinBorder 3s linear infinite;
+      animation: spinBorder 2.6s linear infinite;
       z-index: 0;
     }
     .zalo-glow-inner {
@@ -129,11 +188,33 @@
       z-index: 1;
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
-      padding: 0.55rem 1.1rem 0.55rem 0.6rem;
+      gap: 0.65rem;
+      padding: 0.6rem 1.25rem 0.6rem 0.6rem;
       border-radius: 9999px;
-      background: #0f172a;
-      color: #ecfccb;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+    }
+    .zalo-badge-icon {
+      position: relative;
+      width: 2.15rem;
+      height: 2.15rem;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #0068ff 0%, #0091ff 100%);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.72rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 104, 255, 0.55);
+    }
+    .zalo-badge-icon::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 2px solid #38bdf8;
+      animation: pulseRing 2s infinite;
     }
     #floating-zalo-cta {
       opacity: 1;
@@ -143,7 +224,7 @@
     #floating-zalo-cta.hidden-at-footer {
       opacity: 0 !important;
       pointer-events: none !important;
-      transform: translateY(24px) !important;
+      transform: translateY(28px) !important;
     }
 
     .modal-bg { opacity:0; pointer-events:none; transition:opacity .22s ease; }
@@ -158,18 +239,18 @@
   <!-- HEADER -->
   <header class="glass-header fixed top-0 inset-x-0 z-40 h-16 sm:h-20">
     <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-4 sm:gap-7">
+      <div class="flex items-center gap-4 sm:gap-8">
         <a href="#home" onclick="switchTab('home', event)" class="flex items-center gap-2.5 group">
-          <img src="./favicon.png?v=2" alt="didi" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover ring-2 ring-slate-900 shadow-md group-hover:scale-105 transition" />
+          <img src="./favicon.png?v=3" alt="didi" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover ring-2 ring-slate-900 shadow-md group-hover:scale-105 transition" />
           <div style="display:none" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-900 text-lime-300 items-center justify-center font-extrabold">Di</div>
-          <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-950">didi</span>
+          <span class="text-xl sm:text-2xl font-black tracking-tight text-slate-950">didi</span>
         </a>
-        <nav class="flex items-center gap-3 sm:gap-5 text-sm sm:text-base font-bold">
-          <button id="nav-ve-minh" onclick="switchTab('ve-minh')" class="hover:text-orange-950 underline-offset-4 cursor-pointer">Về mình</button>
-          <button id="nav-kho-tai-lieu" onclick="switchTab('kho-tai-lieu')" class="hover:text-orange-950 underline-offset-4 cursor-pointer">Kho tài liệu</button>
+        <nav class="flex items-center gap-2 sm:gap-3 text-sm sm:text-base font-bold">
+          <button id="nav-ve-minh" onclick="switchTab('ve-minh')" class="px-3.5 py-1.5 rounded-full transition cursor-pointer hover:bg-slate-900/10">Về mình</button>
+          <button id="nav-kho-tai-lieu" onclick="switchTab('kho-tai-lieu')" class="px-3.5 py-1.5 rounded-full transition cursor-pointer hover:bg-slate-900/10">Kho tài liệu</button>
         </nav>
       </div>
-      <button onclick="openModal('add-modal')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-lime-200 text-xs sm:text-sm font-bold shadow-lg border border-orange-300/30 cursor-pointer">
+      <button onclick="openModal('add-modal')" class="btn-primary-modern px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-extrabold cursor-pointer">
         + Thêm tài liệu
       </button>
     </div>
@@ -178,100 +259,134 @@
   <!-- MAIN -->
   <main class="relative z-10 pt-20 sm:pt-24 pb-10 flex-1 flex flex-col justify-center">
 
-    <!-- TAB 1: TRANG CHỦ -->
-    <section id="tab-home" class="relative max-w-5xl mx-auto px-4 sm:px-6 py-8 flex flex-col items-center text-center">
-      <div class="aura-orb absolute -z-10 w-72 h-72 sm:w-[440px] sm:h-[440px] rounded-full bg-gradient-to-tr from-lime-200/80 via-yellow-100/70 to-orange-300/60 blur-3xl pointer-events-none"></div>
+    <!-- ===================================================================
+         TAB 1: TRANG CHỦ
+         =================================================================== -->
+    <section id="tab-home" class="relative max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 flex flex-col items-center text-center">
+      <div class="aura-orb absolute -z-10 w-80 h-80 sm:w-[480px] sm:h-[480px] rounded-full bg-gradient-to-tr from-lime-200/85 via-yellow-100/75 to-orange-300/65 blur-3xl pointer-events-none"></div>
 
-      <button id="idea-pill" onclick="openIdeaModal()" class="hidden mb-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900 text-lime-200 border border-orange-300/40 shadow-lg text-xs sm:text-sm font-semibold cursor-pointer hover:scale-105 transition">
+      <button id="idea-pill" onclick="openIdeaModal()" class="hidden mb-5 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-900 text-lime-200 border border-orange-300/45 shadow-lg text-xs sm:text-sm font-semibold cursor-pointer hover:scale-105 transition">
         <span class="w-2 h-2 rounded-full bg-orange-400 animate-ping"></span>
         <span class="font-mono text-orange-300 font-bold">Ý tưởng mới:</span>
         <span id="idea-pill-label" class="text-white"></span>
         <span>→</span>
       </button>
 
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900 text-lime-200 text-xs font-mono font-semibold mb-4 shadow-md">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/95 text-lime-200 text-xs font-mono font-bold tracking-wider mb-5 shadow-md">
         <span class="w-2 h-2 rounded-full bg-lime-300 animate-pulse"></span>
         <span>KHO LƯU TRỮ &amp; CHIA SẺ</span>
       </div>
 
-      <h1 class="text-6xl sm:text-8xl font-black tracking-tight text-slate-950 mb-4 drop-shadow-sm">didi</h1>
+      <h1 class="text-6xl sm:text-8xl lg:text-9xl font-black tracking-tighter text-slate-950 mb-4 leading-none">
+        didi <span class="display-serif font-normal text-5xl sm:text-7xl lg:text-8xl">AI</span>
+      </h1>
 
-      <div class="min-h-[3.5rem] flex items-center justify-center mb-7">
-        <p class="text-xl sm:text-3xl font-extrabold text-slate-900"><span id="typewriter" class="typing-cursor"></span></p>
+      <div class="min-h-[3.75rem] flex items-center justify-center mb-8">
+        <p class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <span id="typewriter" class="typing-cursor"></span>
+        </p>
       </div>
 
-      <div class="flex flex-wrap justify-center gap-3.5 mb-10">
-        <button onclick="switchTab('ve-minh')" class="px-6 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-lime-200 text-sm sm:text-base font-extrabold shadow-xl hover:-translate-y-0.5 transition cursor-pointer">Về mình</button>
-        <button onclick="switchTab('kho-tai-lieu')" class="px-6 py-3 rounded-2xl bg-white/90 hover:bg-white text-slate-950 border border-slate-900/20 text-sm sm:text-base font-extrabold shadow-lg hover:-translate-y-0.5 transition cursor-pointer">Kho tài liệu</button>
+      <div class="flex flex-wrap justify-center gap-4 mb-11">
+        <button onclick="switchTab('ve-minh')" class="btn-primary-modern px-7 py-3.5 rounded-full text-sm sm:text-base font-extrabold cursor-pointer">
+          Về mình →
+        </button>
+        <button onclick="switchTab('kho-tai-lieu')" class="btn-secondary-modern px-7 py-3.5 rounded-full text-sm sm:text-base font-extrabold cursor-pointer">
+          Khám phá Kho tài liệu
+        </button>
       </div>
 
-      <div class="w-full max-w-4xl rounded-2xl bg-slate-900/95 border border-orange-300/25 py-3 px-2 shadow-xl overflow-hidden">
+      <div class="w-full max-w-4xl rounded-full bg-slate-900/95 border border-orange-300/30 py-3 px-3 shadow-xl overflow-hidden">
         <div id="marquee-track" class="flex w-max animate-marquee"></div>
       </div>
     </section>
 
-    <!-- TAB 2: VỀ MÌNH -->
-    <section id="tab-ve-minh" class="hidden relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 w-full">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <div class="lg:col-span-7 flex flex-col justify-between space-y-6 order-2 lg:order-1">
+    <!-- ===================================================================
+         TAB 2: VỀ MÌNH (CHÂN DUNG VAI NGỰC LỚN + TYPOGRAPHY EDITORIAL)
+         =================================================================== -->
+    <section id="tab-ve-minh" class="hidden relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-2 sm:py-4 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+
+        <!-- CỘT TRÁI (7/12): CHỮ TIÊU ĐỀ & NỘI DUNG MỞ PHÓNG KHOÁNG -->
+        <div class="lg:col-span-7 flex flex-col justify-between space-y-6 order-2 lg:order-1 z-10">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-baseline gap-2.5">
-              <span class="text-4xl sm:text-5xl font-black tracking-tight text-slate-950">didi</span>
-              <span class="me-ai-navy text-4xl sm:text-5xl">mê AI</span>
+            <div class="flex items-baseline gap-3">
+              <span class="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tighter text-slate-950 leading-none">didi</span>
+              <span class="display-serif text-5xl sm:text-6xl lg:text-7xl leading-none">mê AI</span>
             </div>
-            <span id="about-badge" class="px-3.5 py-1 rounded-full bg-slate-900 text-lime-200 text-xs font-mono font-bold shadow">01 / 04</span>
+            <span id="about-badge" class="px-4 py-1.5 rounded-full bg-slate-900 text-lime-200 text-xs font-mono font-bold shadow-md">
+              01 / 04
+            </span>
           </div>
 
-          <div id="about-viewport" class="min-h-[210px] sm:min-h-[235px] flex flex-col justify-center"></div>
+          <!-- Nội dung câu chuyện tự do, chữ sắc nét, không bó khung -->
+          <div id="about-viewport" class="min-h-[220px] sm:min-h-[250px] flex flex-col justify-center"></div>
 
-          <div class="pt-3 border-t border-slate-900/15 flex flex-wrap items-center justify-between gap-4">
+          <!-- Cụm nút hành động & điều hướng đồng bộ -->
+          <div class="pt-4 border-t border-slate-900/15 flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-3">
-              <button onclick="switchTab('kho-tai-lieu')" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-lime-200 text-xs sm:text-sm font-extrabold shadow-lg transition cursor-pointer">
-                Khám phá Kho tài liệu →
+              <button onclick="switchTab('kho-tai-lieu')" class="btn-primary-modern px-6 py-3 rounded-full text-xs sm:text-sm font-extrabold cursor-pointer">
+                Kho tài liệu →
               </button>
-              <div class="inline-flex items-center rounded-xl bg-white/75 backdrop-blur-sm border border-slate-900/15 p-1 shadow-sm">
-                <button onclick="stepAbout(-1)" aria-label="Trước" class="w-8 h-8 rounded-lg hover:bg-slate-900/10 text-slate-950 font-black cursor-pointer">‹</button>
-                <div id="about-dots" class="flex items-center gap-1.5 px-2"></div>
-                <button onclick="stepAbout(1)" aria-label="Tiếp" class="w-8 h-8 rounded-lg hover:bg-slate-900/10 text-slate-950 font-black cursor-pointer">›</button>
+              <div class="inline-flex items-center rounded-full bg-white/80 backdrop-blur-md border border-slate-900/15 p-1 shadow-sm">
+                <button onclick="stepAbout(-1)" aria-label="Trước" class="w-9 h-9 rounded-full hover:bg-slate-900 hover:text-lime-200 text-slate-950 font-black transition cursor-pointer">‹</button>
+                <div id="about-dots" class="flex items-center gap-1.5 px-2.5"></div>
+                <button onclick="stepAbout(1)" aria-label="Tiếp" class="w-9 h-9 rounded-full hover:bg-slate-900 hover:text-lime-200 text-slate-950 font-black transition cursor-pointer">›</button>
               </div>
             </div>
 
-            <div class="flex items-center gap-2 text-xs font-bold">
-              <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-white/75 hover:bg-white border border-slate-900/15 text-slate-950 transition">TikTok</a>
-              <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-white/75 hover:bg-white border border-slate-900/15 text-slate-950 transition">Facebook</a>
-              <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-white/75 hover:bg-white border border-slate-900/15 text-slate-950 transition">YouTube</a>
+            <div class="flex items-center gap-2 text-xs font-extrabold">
+              <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="btn-secondary-modern px-3.5 py-2 rounded-full">TikTok</a>
+              <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="btn-secondary-modern px-3.5 py-2 rounded-full">Facebook</a>
+              <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="btn-secondary-modern px-3.5 py-2 rounded-full">YouTube</a>
             </div>
           </div>
         </div>
 
-        <div class="lg:col-span-5 order-1 lg:order-2 relative flex items-center justify-center">
-          <div class="aura-orb absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-tr from-orange-400/55 via-amber-200/65 to-lime-200/75 blur-2xl pointer-events-none"></div>
-          <span class="absolute -top-4 right-4 text-7xl sm:text-8xl font-black text-slate-950/[0.07] select-none pointer-events-none">didi</span>
-         <img
-  src="/avatar.png?v=5"
-  alt="Xuân Duy - didi"
-  onerror="if(!this.dataset.s){this.dataset.s='1';this.src='/Avatar.png?v=5';}else if(this.dataset.s==='1'){this.dataset.s='2';this.src='/avatar.PNG?v=5';}else if(this.dataset.s==='2'){this.dataset.s='3';this.src='/avatar.webp?v=5';}"
-  class="cutout-portrait relative z-10 max-h-[340px] sm:max-h-[430px] w-auto object-contain select-none"
-/>
+        <!-- CỘT PHẢI (5/12): CHÂN DUNG VAI NGỰC TÁCH NỀN CỠ LỚN (450px - 560px) -->
+        <div class="lg:col-span-5 order-1 lg:order-2 relative flex items-end justify-center min-h-[380px] sm:min-h-[480px] lg:min-h-[540px]">
+          <!-- Vòng hào quang đa lớp phía sau vai -->
+          <div class="aura-orb absolute w-80 h-80 sm:w-[440px] sm:h-[440px] rounded-full bg-gradient-to-tr from-orange-400/60 via-amber-200/70 to-lime-200/80 blur-3xl pointer-events-none"></div>
+          <div class="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full border-2 border-slate-950/10 pointer-events-none"></div>
+
+          <!-- Chữ thương hiệu khổng lồ ẩn sau vai tạo chiều sâu -->
+          <span class="absolute top-6 right-0 text-8xl sm:text-9xl font-black tracking-tighter text-slate-950/[0.07] select-none pointer-events-none">didi</span>
+
+          <!-- Ảnh chân dung tách nền hiển thị cỡ lớn ngang tầm vai ngực -->
+          <img
+            src="./avatar.png?v=3"
+            alt="Xuân Duy - didi"
+            onerror="if(!this.dataset.s){this.dataset.s='1';this.src='./Avatar.png?v=3';}else if(this.dataset.s==='1'){this.dataset.s='2';this.src='./avatar.webp?v=3';}"
+            class="hero-portrait relative z-10 w-[330px] sm:w-[430px] lg:w-[490px] max-w-none h-auto object-contain select-none"
+          />
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: KHO TÀI LIỆU -->
+    <!-- ===================================================================
+         TAB 3: KHO TÀI LIỆU
+         =================================================================== -->
     <section id="tab-kho-tai-lieu" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6 w-full">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-900/15 pb-5">
         <div>
-          <h2 class="text-2xl sm:text-4xl font-black text-slate-950">Kho tài liệu didi</h2>
-          <p class="text-sm sm:text-base text-slate-900/85 mt-1">Xem trước trực tuyến hoặc tải xuống tài liệu, prompt AI và kinh nghiệm thực tế.</p>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 text-lime-200 text-[11px] font-mono font-bold mb-2">
+            <span>THƯ VIỆN CHỌN LỌC</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-slate-950">
+            Kho tài liệu <span class="display-serif font-normal">didi</span>
+          </h2>
+          <p class="text-sm sm:text-base text-slate-900/85 mt-1.5 font-medium">Xem trước trực tuyến hoặc tải xuống tài liệu, prompt AI và kinh nghiệm thực tế.</p>
         </div>
-        <button onclick="loadAllData(true)" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-slate-900 text-lime-200 text-xs font-bold shadow cursor-pointer">↻ Làm mới dữ liệu</button>
+        <button onclick="loadAllData(true)" class="btn-primary-modern self-start sm:self-auto px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold cursor-pointer">
+          ↻ Làm mới dữ liệu
+        </button>
       </div>
 
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <input id="search-input" type="text" oninput="renderDocs()" placeholder="Tìm theo tên tài liệu, thẻ, nội dung..." class="flex-1 max-w-xl px-4 py-2.5 rounded-xl bg-white/90 border border-slate-900/20 text-sm text-slate-950 focus:outline-none" />
+        <input id="search-input" type="text" oninput="renderDocs()" placeholder="🔍 Tìm theo tên tài liệu, thẻ, nội dung..." class="flex-1 max-w-xl px-5 py-3 rounded-full bg-white/90 border border-slate-900/20 text-sm font-medium text-slate-950 shadow-sm focus:outline-none focus:border-slate-950" />
         <div class="flex items-center justify-between sm:justify-end gap-3">
           <span id="doc-count" class="text-xs sm:text-sm font-bold text-slate-900">Đang tải...</span>
-          <select id="sort-select" onchange="renderDocs()" class="px-3.5 py-2.5 rounded-xl bg-white/90 border border-slate-900/20 text-xs sm:text-sm font-bold text-slate-950 cursor-pointer">
+          <select id="sort-select" onchange="renderDocs()" class="px-4 py-2.5 rounded-full bg-white/90 border border-slate-900/20 text-xs sm:text-sm font-bold text-slate-950 shadow-sm cursor-pointer">
             <option value="newest">Mới nhất</option>
             <option value="popular">Tải nhiều nhất</option>
             <option value="az">Tên A → Z</option>
@@ -280,23 +395,24 @@
       </div>
 
       <div id="cat-tabs" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
-      <div id="docs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
-      <div id="empty-box" class="hidden rounded-3xl bg-slate-900/95 text-white p-8 text-center space-y-3">
-        <div class="text-lg font-extrabold text-lime-200">Không tìm thấy tài liệu phù hợp</div>
-        <button onclick="resetFilters()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-lime-300 to-orange-400 text-slate-950 text-xs font-extrabold cursor-pointer">Xem tất cả tài liệu</button>
+      <div id="docs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      <div id="empty-box" class="hidden rounded-3xl bg-slate-900/95 text-white p-10 text-center space-y-4">
+        <div class="text-xl font-extrabold text-lime-200">Không tìm thấy tài liệu phù hợp</div>
+        <button onclick="resetFilters()" class="btn-secondary-modern px-6 py-2.5 rounded-full text-xs sm:text-sm font-extrabold cursor-pointer">Xem tất cả tài liệu</button>
       </div>
     </section>
   </main>
 
-  <!-- NÚT NỔI LIÊN HỆ ZALO BAY + LUỒNG SÁNG ĐA SẮC CHẠY QUANH VIỀN + ẨN KHI CHẠM CHÂN TRANG -->
-  <div id="floating-zalo-cta" class="fixed bottom-5 right-5 z-40">
+  <!-- NÚT LIÊN HỆ ZALO BAY NỔI + LUỒNG ÁNH SÁNG ĐA SẮC XOAY QUANH + ẨN TẠI CHÂN TRANG -->
+  <div id="floating-zalo-cta" class="fixed bottom-6 right-6 z-40">
     <div class="zalo-float-wrap">
       <a id="zalo-direct-link" href="https://zalo.me/0389389783" target="_blank" rel="noopener noreferrer" class="zalo-glow-btn">
         <span class="zalo-glow-inner">
-          <span class="w-7 h-7 rounded-full bg-gradient-to-br from-lime-300 via-yellow-300 to-orange-400 text-slate-950 font-black text-xs flex items-center justify-center shadow shrink-0">
-            Zalo
+          <span class="zalo-badge-icon">Zalo</span>
+          <span class="flex flex-col text-left leading-tight pr-1">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-lime-300">Kết nối trực tiếp</span>
+            <span class="text-xs sm:text-sm font-extrabold text-white whitespace-nowrap">Liên hệ Zalo DiDi</span>
           </span>
-          <span class="text-xs sm:text-sm font-extrabold whitespace-nowrap">Liên hệ Zalo DiDi</span>
         </span>
       </a>
     </div>
@@ -306,13 +422,13 @@
   <footer id="site-footer" class="relative z-10 bg-lime-200/85 backdrop-blur-md border-t border-slate-900/15 py-4 px-4 sm:px-6">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-950">
       <p>DiDi lưu trữ và chia sẻ tài liệu © 2026 chia sẻ kinh nghiệm dùng AI cho mọi người.</p>
-      <a id="footer-zalo-link" href="https://zalo.me/0389389783" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-lime-200 text-xs font-bold transition">
+      <a id="footer-zalo-link" href="https://zalo.me/09389389783" target="_blank" rel="noopener noreferrer" class="btn-primary-modern px-4 py-1.5 rounded-full text-xs font-extrabold">
         Liên hệ Zalo DiDi →
       </a>
     </div>
   </footer>
 
-  <!-- MODAL XEM TRƯỚC & TẢI TÀI LIỆU (TINH GỌN) -->
+  <!-- MODAL XEM TRƯỚC & TẢI TÀI LIỆU -->
   <div id="detail-modal" class="modal-bg fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
     <div class="w-full max-w-3xl rounded-3xl bg-slate-950 border border-orange-300/30 text-white shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
       <div class="h-1.5 bg-gradient-to-r from-lime-300 via-yellow-300 to-orange-400"></div>
@@ -320,13 +436,13 @@
         <div class="flex items-start justify-between gap-3">
           <div>
             <div class="flex items-center gap-2 mb-1.5">
-              <span id="m-cat" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-lime-300/15 text-lime-200"></span>
-              <span id="m-fmt" class="px-2.5 py-0.5 rounded text-xs font-mono bg-white/10"></span>
+              <span id="m-cat" class="px-3 py-0.5 rounded-full text-xs font-bold bg-lime-300/15 text-lime-200"></span>
+              <span id="m-fmt" class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-white/10"></span>
               <span id="m-dl" class="text-xs text-slate-400"></span>
             </div>
             <h3 id="m-title" class="text-xl sm:text-2xl font-extrabold"></h3>
           </div>
-          <button onclick="closeModal('detail-modal')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-bold cursor-pointer">✕</button>
+          <button onclick="closeModal('detail-modal')" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-sm font-bold cursor-pointer">✕</button>
         </div>
 
         <p id="m-desc" class="text-sm text-slate-300 leading-relaxed"></p>
@@ -337,8 +453,8 @@
         </div>
 
         <div class="pt-3 border-t border-white/10 flex justify-end gap-2.5">
-          <button onclick="closeModal('detail-modal')" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-bold cursor-pointer">Đóng</button>
-          <button onclick="triggerDownload(activeDocId)" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-lime-300 to-orange-400 text-slate-950 text-sm font-extrabold shadow-lg cursor-pointer">↓ Tải tài liệu xuống</button>
+          <button onclick="closeModal('detail-modal')" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-sm font-bold cursor-pointer">Đóng</button>
+          <button onclick="triggerDownload(activeDocId)" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-lime-300 to-orange-400 text-slate-950 text-sm font-extrabold shadow-lg cursor-pointer">↓ Tải tài liệu xuống</button>
         </div>
       </div>
     </div>
@@ -351,7 +467,7 @@
       <div class="p-6 overflow-y-auto space-y-4">
         <div class="flex items-center justify-between">
           <span class="px-3 py-1 rounded-full bg-lime-300/15 text-lime-200 text-xs font-mono font-bold">✨ Ý TƯỞNG &amp; CHIA SẺ MỚI</span>
-          <button onclick="closeModal('idea-modal')" class="px-3 py-1.5 rounded-xl bg-white/10 text-sm font-bold cursor-pointer">✕</button>
+          <button onclick="closeModal('idea-modal')" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-sm font-bold cursor-pointer">✕</button>
         </div>
         <h3 id="idea-title" class="text-2xl font-extrabold"></h3>
         <img id="idea-img" src="" alt="" class="hidden w-full rounded-2xl border border-white/15" />
@@ -359,7 +475,7 @@
         <div id="idea-ad" class="hidden rounded-2xl bg-white/5 border border-orange-300/30 p-4 space-y-2.5">
           <div class="text-[11px] font-mono text-orange-300">GÓC GIỚI THIỆU &amp; ĐỒNG HÀNH</div>
           <p id="idea-ad-text" class="text-sm font-bold"></p>
-          <a id="idea-ad-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2 rounded-xl bg-gradient-to-r from-lime-300 to-orange-400 text-slate-950 text-xs font-extrabold">Xem ngay →</a>
+          <a id="idea-ad-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-block px-5 py-2 rounded-full bg-gradient-to-r from-lime-300 to-orange-400 text-slate-950 text-xs font-extrabold">Xem ngay →</a>
         </div>
       </div>
     </div>
@@ -372,30 +488,30 @@
       <form onsubmit="submitNewDoc(event)" class="p-6 overflow-y-auto space-y-3.5">
         <div class="flex items-center justify-between">
           <h3 class="text-lg font-extrabold">Thêm tài liệu vào kho didi</h3>
-          <button type="button" onclick="closeModal('add-modal')" class="px-3 py-1 rounded-xl bg-white/10 text-sm font-bold cursor-pointer">✕</button>
+          <button type="button" onclick="closeModal('add-modal')" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-sm font-bold cursor-pointer">✕</button>
         </div>
-        <input required name="secret" type="password" placeholder="🔑 Nhập mã bí mật quản trị *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-lime-300/40 text-sm text-white" />
-        <input required name="title" type="text" placeholder="Tên tài liệu *" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white" />
+        <input required name="secret" type="password" placeholder="🔑 Nhập mã bí mật quản trị *" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-lime-300/40 text-sm text-white" />
+        <input required name="title" type="text" placeholder="Tên tài liệu *" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white" />
         <div class="grid grid-cols-2 gap-3">
-          <select name="category" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-sm text-white">
+          <select name="category" class="px-4 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-sm text-white">
             <option value="Prompt AI">Prompt AI</option>
             <option value="Vibe Code">Vibe Code</option>
             <option value="Kĩ năng công việc">Kĩ năng công việc</option>
             <option value="Đúc kết AI">Đúc kết AI</option>
           </select>
-          <input required name="format" type="text" placeholder="Định dạng (PDF, Word...)" class="px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white" />
+          <input required name="format" type="text" placeholder="Định dạng (PDF, Word...)" class="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white" />
         </div>
-        <div class="p-3 rounded-xl bg-white/5 border border-dashed border-white/25 space-y-2">
+        <div class="p-3.5 rounded-xl bg-white/5 border border-dashed border-white/25 space-y-2">
           <label class="block text-xs font-bold text-lime-200">Chọn file từ máy (dưới 20MB) hoặc dán link bên dưới:</label>
-          <input id="file-picker" type="file" class="w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-lime-300 file:text-slate-950 file:font-bold" />
-          <input name="url" type="url" placeholder="Hoặc dán link Google Drive / URL..." class="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/15 text-xs text-white" />
+          <input id="file-picker" type="file" class="w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3.5 file:rounded-full file:border-0 file:bg-lime-300 file:text-slate-950 file:font-bold" />
+          <input name="url" type="url" placeholder="Hoặc dán link Google Drive / URL..." class="w-full px-3.5 py-2 rounded-lg bg-white/10 border border-white/15 text-xs text-white" />
         </div>
-        <textarea required name="description" rows="2" placeholder="Mô tả ngắn nội dung tài liệu *" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white"></textarea>
-        <input name="highlights" type="text" placeholder="Ý chính nổi bật (cách nhau dấu | )" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white" />
-        <input name="tags" type="text" placeholder="Thẻ tìm kiếm (AI, Vibe Code...)" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white" />
+        <textarea required name="description" rows="2" placeholder="Mô tả ngắn nội dung tài liệu *" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white"></textarea>
+        <input name="highlights" type="text" placeholder="Ý chính nổi bật (cách nhau dấu | )" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white" />
+        <input name="tags" type="text" placeholder="Thẻ tìm kiếm (AI, Vibe Code...)" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white" />
         <div class="flex justify-end gap-2.5 pt-2">
-          <button type="button" onclick="closeModal('add-modal')" class="px-4 py-2 rounded-xl bg-white/10 text-sm font-bold cursor-pointer">Hủy</button>
-          <button id="save-btn" type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-lime-300 to-orange-400 text-slate-950 text-sm font-extrabold cursor-pointer">Lưu &amp; Đăng tải</button>
+          <button type="button" onclick="closeModal('add-modal')" class="px-5 py-2.5 rounded-full bg-white/10 text-sm font-bold cursor-pointer">Hủy</button>
+          <button id="save-btn" type="submit" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-lime-300 to-orange-400 text-slate-950 text-sm font-extrabold cursor-pointer">Lưu &amp; Đăng tải</button>
         </div>
       </form>
     </div>
@@ -406,14 +522,14 @@
 
   <script>
     // =========================================================================
-    // ở đây có HuynhGiaFamily
+    // DÁN 4 ĐƯỜNG LINK & SỐ ZALO CỦA BẠN VÀO ĐÂY
     // =========================================================================
     const CONFIG = {
       SHEET_DOCS_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR1cQUzeATGQbL26nSaw6INioI7QItqx9miVa8T0bqhl4LAdQ1WvrZkeBY1LXrNIJWZXnWnDExAa6Dd/pub?gid=0&single=true&output=csv',
       SHEET_ABOUT_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR1cQUzeATGQbL26nSaw6INioI7QItqx9miVa8T0bqhl4LAdQ1WvrZkeBY1LXrNIJWZXnWnDExAa6Dd/pub?gid=842240646&single=true&output=csv',
       SHEET_IDEA_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR1cQUzeATGQbL26nSaw6INioI7QItqx9miVa8T0bqhl4LAdQ1WvrZkeBY1LXrNIJWZXnWnDExAa6Dd/pub?gid=622637058&single=true&output=csv',
       APPS_SCRIPT_URL: 'AKfycby6Qk6KjRimqUMXWI-wGCy7WlMDEGztHkGGL_O4TkDg2_PLuSWxtvDf5pZCdfR3LN52',
-      ZALO_URL: 'https://zalo.me/0389389783'
+      ZALO_URL: 'https://zalo.me/09389389783'
     };
 
     const TOOLS = ['Gemini', 'Antigravity', 'VS Code', 'ChatGPT', 'Claude Code', 'Cursor IDE', 'Windsurf', 'Perplexity', 'Midjourney', 'NotebookLM', 'Vibe Coding'];
@@ -444,56 +560,6 @@
       return m ? (m[1] || m[2]) : '';
     }
 
-    // Tự động tách nền trắng avatar.png để đứng nổi lên nền web
-    function renderCutoutPortrait() {
-      const img = document.getElementById('portrait-source');
-      const canvas = document.getElementById('portrait-canvas');
-      if (!img || !canvas || !img.naturalWidth) return;
-
-      canvas.width = img.naturalWidth;
-      canvas.height = img.naturalHeight;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0);
-
-      try {
-        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        const data = imgData.data;
-        const w = canvas.width, h = canvas.height;
-        const visited = new Uint8Array(w * h);
-        const stack = [];
-        const isNearWhite = (idx) => data[idx] > 236 && data[idx + 1] > 236 && data[idx + 2] > 236;
-
-        for (let x = 0; x < w; x++) stack.push(x, (h - 1) * w + x);
-        for (let y = 0; y < h; y++) stack.push(y * w, y * w + (w - 1));
-
-        while (stack.length > 0) {
-          const pos = stack.pop();
-          if (visited[pos]) continue;
-          visited[pos] = 1;
-          const pIdx = pos * 4;
-          if (isNearWhite(pIdx)) {
-            data[pIdx + 3] = 0;
-            const x = pos % w, y = (pos - x) / w;
-            if (x > 0 && !visited[pos - 1]) stack.push(pos - 1);
-            if (x < w - 1 && !visited[pos + 1]) stack.push(pos + 1);
-            if (y > 0 && !visited[pos - w]) stack.push(pos - w);
-            if (y < h - 1 && !visited[pos + w]) stack.push(pos + w);
-          }
-        }
-        ctx.putImageData(imgData, 0, 0);
-      } catch (e) {
-        canvas.style.mixBlendMode = 'multiply';
-      }
-    }
-
-    function fallbackToBanner() {
-      const canvas = document.getElementById('portrait-canvas');
-      if (canvas) {
-        canvas.outerHTML = '<img src="./banner.png" alt="didi" class="rounded-2xl shadow-2xl max-h-[340px] w-auto object-cover" />';
-      }
-    }
-
-    // Hiệu ứng điểm sáng chớp nháy & vệt sao băng lướt qua
     function initEffectsCanvas() {
       const canvas = document.getElementById('fx-canvas');
       const ctx = canvas.getContext('2d');
@@ -575,7 +641,6 @@
       resize(); spawnStreak(); draw();
     }
 
-    // Tự động ẩn nút Zalo nổi khi lướt chạm tới chân trang (Footer)
     function initZaloFooterObserver() {
       const cta = document.getElementById('floating-zalo-cta');
       const footer = document.getElementById('site-footer');
@@ -681,8 +746,10 @@
       ['home', 've-minh', 'kho-tai-lieu'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
       });
-      document.getElementById('nav-ve-minh').classList.toggle('underline', tab === 've-minh');
-      document.getElementById('nav-kho-tai-lieu').classList.toggle('underline', tab === 'kho-tai-lieu');
+      const navVm = document.getElementById('nav-ve-minh');
+      const navKtl = document.getElementById('nav-kho-tai-lieu');
+      navVm.className = `px-3.5 py-1.5 rounded-full transition cursor-pointer ${tab === 've-minh' ? 'bg-slate-900 text-lime-200 shadow' : 'hover:bg-slate-900/10'}`;
+      navKtl.className = `px-3.5 py-1.5 rounded-full transition cursor-pointer ${tab === 'kho-tai-lieu' ? 'bg-slate-900 text-lime-200 shadow' : 'hover:bg-slate-900/10'}`;
       history.replaceState(null, '', `#${tab}`);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       setTimeout(() => window.dispatchEvent(new Event('scroll')), 120);
@@ -696,11 +763,11 @@
         `<button onclick="renderSlide(${i})" class="h-2 rounded-full transition-all cursor-pointer ${i === slideIdx ? 'w-6 bg-slate-950' : 'w-2 bg-slate-950/25'}"></button>`
       ).join('');
       const hlHtml = s.diemNhan.length ? `<div class="space-y-2.5 pt-2">${s.diemNhan.map(x =>
-        `<div class="flex items-start gap-2.5 text-sm sm:text-base font-semibold text-slate-900"><span class="mt-1.5 w-2 h-2 rounded-full bg-orange-600 shrink-0"></span><span>${esc(x)}</span></div>`
+        `<div class="flex items-start gap-2.5 text-sm sm:text-base font-bold text-slate-900"><span class="mt-2 w-2 h-2 rounded-full bg-orange-600 shrink-0"></span><span>${esc(x)}</span></div>`
       ).join('')}</div>` : '';
       document.getElementById('about-viewport').innerHTML = `
         <div class="story-anim space-y-4">
-          <h3 class="text-2xl sm:text-4xl font-black text-slate-950 leading-tight">${esc(s.tieuDe)}</h3>
+          <h3 class="text-2xl sm:text-4xl lg:text-[2.6rem] font-black tracking-tight text-slate-950 leading-[1.18]">${esc(s.tieuDe)}</h3>
           <p class="text-base sm:text-lg text-slate-900/90 leading-relaxed font-medium border-l-4 border-slate-950 pl-4">${esc(s.noiDung)}</p>
           ${hlHtml}
         </div>`;
@@ -709,8 +776,8 @@
 
     function renderCats() {
       document.getElementById('cat-tabs').innerHTML = CATS.map(c => `
-        <button onclick="activeCat='${esc(c)}';renderCats();renderDocs()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer ${
-          activeCat === c ? 'bg-slate-900 text-lime-200 shadow' : 'bg-white/85 text-slate-900 border border-slate-900/15'
+        <button onclick="activeCat='${esc(c)}';renderCats();renderDocs()" class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer ${
+          activeCat === c ? 'btn-primary-modern' : 'btn-secondary-modern'
         }">${esc(c)}</button>
       `).join('');
     }
@@ -730,23 +797,23 @@
       empty.classList.add('hidden');
 
       grid.innerHTML = list.map(d => `
-        <article onclick="openDetail('${esc(d.id)}')" class="doc-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between cursor-pointer">
+        <article onclick="openDetail('${esc(d.id)}')" class="doc-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between cursor-pointer">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-lime-300/15 text-lime-200">${esc(d.category)}</span>
-              <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-white/10">${esc(d.format)}</span>
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-lime-300/15 text-lime-200 border border-lime-300/25">${esc(d.category)}</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-white/10 text-slate-200">${esc(d.format)}</span>
             </div>
-            <h3 class="text-lg font-extrabold mb-2">${esc(d.title)}</h3>
-            <p class="text-sm text-slate-300 mb-4 line-clamp-3">${esc(d.description)}</p>
-            <div class="flex flex-wrap gap-1.5 mb-4">
-              ${d.tags.map(t => `<span class="text-xs font-mono px-2 py-0.5 rounded bg-orange-400/15 text-orange-200">#${esc(t)}</span>`).join('')}
+            <h3 class="text-lg sm:text-xl font-black tracking-tight mb-2.5 leading-snug">${esc(d.title)}</h3>
+            <p class="text-sm text-slate-300 mb-4 line-clamp-3 leading-relaxed">${esc(d.description)}</p>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              ${d.tags.map(t => `<span class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-orange-400/15 text-orange-200">#${esc(t)}</span>`).join('')}
             </div>
           </div>
-          <div class="pt-3.5 border-t border-white/10 flex items-center justify-between" onclick="event.stopPropagation()">
-            <span class="text-xs text-slate-400">${d.downloads.toLocaleString('vi-VN')} lượt tải</span>
+          <div class="pt-4 border-t border-white/10 flex items-center justify-between" onclick="event.stopPropagation()">
+            <span class="text-xs font-mono text-slate-400">${d.downloads.toLocaleString('vi-VN')} lượt tải</span>
             <div class="flex gap-2">
-              <button onclick="openDetail('${esc(d.id)}')" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold cursor-pointer">Xem trước</button>
-              <button onclick="triggerDownload('${esc(d.id)}')" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-lime-300 to-orange-400 text-slate-950 text-xs font-extrabold cursor-pointer">Tải xuống</button>
+              <button onclick="openDetail('${esc(d.id)}')" class="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-xs font-extrabold transition cursor-pointer">Xem trước</button>
+              <button onclick="triggerDownload('${esc(d.id)}')" class="px-4 py-2 rounded-full bg-gradient-to-r from-lime-300 via-yellow-300 to-orange-400 text-slate-950 text-xs font-extrabold shadow hover:scale-105 transition cursor-pointer">Tải xuống</button>
             </div>
           </div>
         </article>
@@ -885,7 +952,7 @@
     function toast(msg) {
       const box = document.getElementById('toast-box');
       const el = document.createElement('div');
-      el.className = 'px-4 py-2.5 rounded-xl bg-slate-900 text-lime-200 border border-orange-300/40 shadow-xl text-xs sm:text-sm font-bold';
+      el.className = 'px-4 py-2.5 rounded-full bg-slate-900 text-lime-200 border border-orange-300/40 shadow-xl text-xs sm:text-sm font-bold';
       el.textContent = msg;
       box.appendChild(el);
       setTimeout(() => el.remove(), 3000);
@@ -909,7 +976,6 @@
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
-      // Gán link Zalo trực tiếp từ CONFIG cho cả nút nổi và chân trang
       if (CONFIG.ZALO_URL) {
         document.getElementById('zalo-direct-link').href = CONFIG.ZALO_URL;
         document.getElementById('footer-zalo-link').href = CONFIG.ZALO_URL;
@@ -918,7 +984,7 @@
       initEffectsCanvas();
       initZaloFooterObserver();
 
-      const pills = TOOLS.map(t => `<span class="px-3.5 py-1.5 rounded-xl bg-white/10 border border-lime-300/25 text-xs sm:text-sm font-mono font-bold text-lime-200 shrink-0">• ${esc(t)}</span>`).join('');
+      const pills = TOOLS.map(t => `<span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-lime-300/25 text-xs sm:text-sm font-mono font-bold text-lime-200 shrink-0">• ${esc(t)}</span>`).join('');
       document.getElementById('marquee-track').innerHTML = `<div class="flex gap-3 pr-3">${pills}</div><div class="flex gap-3 pr-3">${pills}</div>`;
 
       startTypewriter();
@@ -927,7 +993,6 @@
       renderDocs();
       await loadAllData(false);
 
-      // Tự động chạy câu chuyện trang Về mình (dừng khi rê chuột vào)
       let aboutHover = false;
       const aboutArea = document.getElementById('tab-ve-minh');
       aboutArea?.addEventListener('mouseenter', () => { aboutHover = true; });
