@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>didi — Kho lưu trữ trực tuyến</title>
-  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="icon" type="image/png" href="./favicon.png?v=2" />
   <meta property="og:title" content="didi — Kho lưu trữ trực tuyến" />
   <meta property="og:description" content="Kho lưu trữ tài liệu, prompt AI thực chiến, công cụ vibe code và kinh nghiệm ứng dụng AI." />
   <meta property="og:image" content="./banner.png" />
@@ -160,7 +160,7 @@
     <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
       <div class="flex items-center gap-4 sm:gap-7">
         <a href="#home" onclick="switchTab('home', event)" class="flex items-center gap-2.5 group">
-          <img src="./favicon.png" alt="didi" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover ring-2 ring-slate-900 shadow-md group-hover:scale-105 transition" />
+          <img src="./favicon.png?v=2" alt="didi" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover ring-2 ring-slate-900 shadow-md group-hover:scale-105 transition" />
           <div style="display:none" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-900 text-lime-300 items-center justify-center font-extrabold">Di</div>
           <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-950">didi</span>
         </a>
@@ -247,8 +247,7 @@
         <div class="lg:col-span-5 order-1 lg:order-2 relative flex items-center justify-center">
           <div class="aura-orb absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-tr from-orange-400/55 via-amber-200/65 to-lime-200/75 blur-2xl pointer-events-none"></div>
           <span class="absolute -top-4 right-4 text-7xl sm:text-8xl font-black text-slate-950/[0.07] select-none pointer-events-none">didi</span>
-          <canvas id="portrait-canvas" class="cutout-portrait relative z-10 max-h-[330px] sm:max-h-[420px] w-auto object-contain"></canvas>
-          <img id="portrait-source" src="./avatar.png" alt="Xuân Duy - didi" class="hidden" onload="renderCutoutPortrait()" onerror="fallbackToBanner()" />
+         <img src="./avatar.png?v=2" alt="Xuân Duy - didi" class="cutout-portrait relative z-10 max-h-[340px] sm:max-h-[430px] w-auto object-contain select-none" />
         </div>
       </div>
     </section>
