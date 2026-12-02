@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>didi — Kho lưu trữ & chia sẻ tài liệu AI</title>
-  <link rel="icon" type="image/png" href="./favicon.png?v=3" />
+  <link rel="icon" type="image/png" href="./favicon.png?v=5" />
   <meta property="og:title" content="didi — Kho lưu trữ & chia sẻ tài liệu AI" />
   <meta property="og:description" content="Kho lưu trữ tài liệu, prompt AI thực chiến, công cụ vibe code và kinh nghiệm ứng dụng AI." />
   <meta property="og:image" content="./banner.png" />
@@ -25,7 +25,6 @@
     }
     .font-mono { font-family: 'JetBrains Mono', monospace; }
 
-    /* Typography điểm nhấn nghệ thuật (phong cách editorial hiện đại) */
     .display-serif {
       font-family: 'Fraunces', serif;
       font-style: italic;
@@ -43,7 +42,6 @@
       border-bottom: 1px solid rgba(15, 23, 42, 0.12);
     }
 
-    /* Hệ thống Nút Bấm Hiện Đại (Shimmer + Nổi Khối) */
     .btn-primary-modern {
       position: relative;
       overflow: hidden;
@@ -83,7 +81,6 @@
       box-shadow: 0 14px 26px -8px rgba(15, 23, 42, 0.28);
     }
 
-    /* Thẻ tài liệu Xanh Navy tương phản cao */
     .doc-card {
       background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
       border: 1px solid rgba(254, 215, 170, 0.25);
@@ -97,14 +94,12 @@
       box-shadow: 0 24px 40px -12px rgba(15, 23, 42, 0.65);
     }
 
-    /* Hào quang thở phía sau chân dung & trang chủ */
     @keyframes auraBreathe {
       0%, 100% { transform: scale(1) translateY(0); opacity: 0.78; }
       50% { transform: scale(1.06) translateY(-8px); opacity: 1; }
     }
     .aura-orb { animation: auraBreathe 5.5s ease-in-out infinite; }
 
-    /* Chân dung tách nền lớn hòa tan mượt phần vai/ngực vào nền */
     .hero-portrait {
       filter: drop-shadow(0 24px 36px rgba(15, 23, 42, 0.28));
       -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
@@ -126,9 +121,7 @@
     }
     .story-anim { animation: storyReveal .55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-    /* =====================================================================
-       NÚT LIÊN HỆ ZALO NỔI BẬT (3D FLOATING + LUỒNG ÁNH SÁNG ĐA SẮC XOAY QUANH)
-       ===================================================================== */
+    /* Nút liên hệ Zalo nổi bật + Luồng sáng đa sắc xoay quanh viền */
     @keyframes zaloFloat {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-8px); }
@@ -142,9 +135,7 @@
       70% { transform: scale(1.35); opacity: 0; }
       100% { transform: scale(1.35); opacity: 0; }
     }
-    .zalo-float-wrap {
-      animation: zaloFloat 3.2s ease-in-out infinite;
-    }
+    .zalo-float-wrap { animation: zaloFloat 3.2s ease-in-out infinite; }
     .zalo-glow-btn {
       position: relative;
       display: inline-flex;
@@ -166,20 +157,9 @@
     .zalo-glow-btn::before {
       content: "";
       position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 260%;
-      height: 500%;
-      background: conic-gradient(
-        from 0deg,
-        #d9f99d,
-        #fde047,
-        #fb923c,
-        #0068ff,
-        #38bdf8,
-        #f472b6,
-        #d9f99d
-      );
+      top: 50%; left: 50%;
+      width: 260%; height: 500%;
+      background: conic-gradient(from 0deg, #d9f99d, #fde047, #fb923c, #0068ff, #38bdf8, #f472b6, #d9f99d);
       animation: spinBorder 2.6s linear infinite;
       z-index: 0;
     }
@@ -196,8 +176,7 @@
     }
     .zalo-badge-icon {
       position: relative;
-      width: 2.15rem;
-      height: 2.15rem;
+      width: 2.15rem; height: 2.15rem;
       border-radius: 9999px;
       background: linear-gradient(135deg, #0068ff 0%, #0091ff 100%);
       color: #ffffff;
@@ -241,7 +220,7 @@
     <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
       <div class="flex items-center gap-4 sm:gap-8">
         <a href="#home" onclick="switchTab('home', event)" class="flex items-center gap-2.5 group">
-          <img src="./favicon.png?v=3" alt="didi" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover ring-2 ring-slate-900 shadow-md group-hover:scale-105 transition" />
+          <img src="./favicon.png?v=5" alt="didi" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover ring-2 ring-slate-900 shadow-md group-hover:scale-105 transition" />
           <div style="display:none" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-900 text-lime-300 items-center justify-center font-extrabold">Di</div>
           <span class="text-xl sm:text-2xl font-black tracking-tight text-slate-950">didi</span>
         </a>
@@ -259,9 +238,7 @@
   <!-- MAIN -->
   <main class="relative z-10 pt-20 sm:pt-24 pb-10 flex-1 flex flex-col justify-center">
 
-    <!-- ===================================================================
-         TAB 1: TRANG CHỦ
-         =================================================================== -->
+    <!-- TAB 1: TRANG CHỦ -->
     <section id="tab-home" class="relative max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 flex flex-col items-center text-center">
       <div class="aura-orb absolute -z-10 w-80 h-80 sm:w-[480px] sm:h-[480px] rounded-full bg-gradient-to-tr from-lime-200/85 via-yellow-100/75 to-orange-300/65 blur-3xl pointer-events-none"></div>
 
@@ -301,28 +278,20 @@
       </div>
     </section>
 
-    <!-- ===================================================================
-         TAB 2: VỀ MÌNH (CHÂN DUNG VAI NGỰC LỚN + TYPOGRAPHY EDITORIAL)
-         =================================================================== -->
+    <!-- TAB 2: VỀ MÌNH -->
     <section id="tab-ve-minh" class="hidden relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-2 sm:py-4 w-full">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-
-        <!-- CỘT TRÁI (7/12): CHỮ TIÊU ĐỀ & NỘI DUNG MỞ PHÓNG KHOÁNG -->
         <div class="lg:col-span-7 flex flex-col justify-between space-y-6 order-2 lg:order-1 z-10">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-baseline gap-3">
               <span class="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tighter text-slate-950 leading-none">didi</span>
               <span class="display-serif text-5xl sm:text-6xl lg:text-7xl leading-none">mê AI</span>
             </div>
-            <span id="about-badge" class="px-4 py-1.5 rounded-full bg-slate-900 text-lime-200 text-xs font-mono font-bold shadow-md">
-              01 / 04
-            </span>
+            <span id="about-badge" class="px-4 py-1.5 rounded-full bg-slate-900 text-lime-200 text-xs font-mono font-bold shadow-md">01 / 04</span>
           </div>
 
-          <!-- Nội dung câu chuyện tự do, chữ sắc nét, không bó khung -->
           <div id="about-viewport" class="min-h-[220px] sm:min-h-[250px] flex flex-col justify-center"></div>
 
-          <!-- Cụm nút hành động & điều hướng đồng bộ -->
           <div class="pt-4 border-t border-slate-900/15 flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-3">
               <button onclick="switchTab('kho-tai-lieu')" class="btn-primary-modern px-6 py-3 rounded-full text-xs sm:text-sm font-extrabold cursor-pointer">
@@ -343,29 +312,22 @@
           </div>
         </div>
 
-        <!-- CỘT PHẢI (5/12): CHÂN DUNG VAI NGỰC TÁCH NỀN CỠ LỚN (450px - 560px) -->
         <div class="lg:col-span-5 order-1 lg:order-2 relative flex items-end justify-center min-h-[380px] sm:min-h-[480px] lg:min-h-[540px]">
-          <!-- Vòng hào quang đa lớp phía sau vai -->
           <div class="aura-orb absolute w-80 h-80 sm:w-[440px] sm:h-[440px] rounded-full bg-gradient-to-tr from-orange-400/60 via-amber-200/70 to-lime-200/80 blur-3xl pointer-events-none"></div>
           <div class="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full border-2 border-slate-950/10 pointer-events-none"></div>
-
-          <!-- Chữ thương hiệu khổng lồ ẩn sau vai tạo chiều sâu -->
           <span class="absolute top-6 right-0 text-8xl sm:text-9xl font-black tracking-tighter text-slate-950/[0.07] select-none pointer-events-none">didi</span>
 
-          <!-- Ảnh chân dung tách nền hiển thị cỡ lớn ngang tầm vai ngực -->
           <img
-            src="./avatar.png?v=3"
+            src="/avatar.png?v=5"
             alt="Xuân Duy - didi"
-            onerror="if(!this.dataset.s){this.dataset.s='1';this.src='./Avatar.png?v=3';}else if(this.dataset.s==='1'){this.dataset.s='2';this.src='./avatar.webp?v=3';}"
+            onerror="if(!this.dataset.s){this.dataset.s='1';this.src='/Avatar.png?v=5';}else if(this.dataset.s==='1'){this.dataset.s='2';this.src='/avatar.PNG?v=5';}else if(this.dataset.s==='2'){this.dataset.s='3';this.src='/avatar.webp?v=5';}"
             class="hero-portrait relative z-10 w-[330px] sm:w-[430px] lg:w-[490px] max-w-none h-auto object-contain select-none"
           />
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================
-         TAB 3: KHO TÀI LIỆU
-         =================================================================== -->
+    <!-- TAB 3: KHO TÀI LIỆU -->
     <section id="tab-kho-tai-lieu" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6 w-full">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-900/15 pb-5">
         <div>
@@ -397,13 +359,13 @@
       <div id="cat-tabs" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
       <div id="docs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
       <div id="empty-box" class="hidden rounded-3xl bg-slate-900/95 text-white p-10 text-center space-y-4">
-        <div class="text-xl font-extrabold text-lime-200">Không tìm thấy tài liệu phù hợp</div>
+        <div class="text-xl font-extrabold text-lime-200">Chưa có tài liệu nào trong mục này</div>
         <button onclick="resetFilters()" class="btn-secondary-modern px-6 py-2.5 rounded-full text-xs sm:text-sm font-extrabold cursor-pointer">Xem tất cả tài liệu</button>
       </div>
     </section>
   </main>
 
-  <!-- NÚT LIÊN HỆ ZALO BAY NỔI + LUỒNG ÁNH SÁNG ĐA SẮC XOAY QUANH + ẨN TẠI CHÂN TRANG -->
+  <!-- NÚT LIÊN HỆ ZALO BAY NỔI -->
   <div id="floating-zalo-cta" class="fixed bottom-6 right-6 z-40">
     <div class="zalo-float-wrap">
       <a id="zalo-direct-link" href="https://zalo.me/0389389783" target="_blank" rel="noopener noreferrer" class="zalo-glow-btn">
@@ -422,7 +384,7 @@
   <footer id="site-footer" class="relative z-10 bg-lime-200/85 backdrop-blur-md border-t border-slate-900/15 py-4 px-4 sm:px-6">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-950">
       <p>DiDi lưu trữ và chia sẻ tài liệu © 2026 chia sẻ kinh nghiệm dùng AI cho mọi người.</p>
-      <a id="footer-zalo-link" href="https://zalo.me/09389389783" target="_blank" rel="noopener noreferrer" class="btn-primary-modern px-4 py-1.5 rounded-full text-xs font-extrabold">
+      <a id="footer-zalo-link" href="https://zalo.me/0389389783" target="_blank" rel="noopener noreferrer" class="btn-primary-modern px-4 py-1.5 rounded-full text-xs font-extrabold">
         Liên hệ Zalo DiDi →
       </a>
     </div>
@@ -481,7 +443,7 @@
     </div>
   </div>
 
-  <!-- MODAL THÊM TÀI LIỆU (ADMIN) -->
+  <!-- MODAL ĐĂNG TÀI LIỆU SIÊU GỌN -->
   <div id="add-modal" class="modal-bg fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
     <div class="w-full max-w-lg rounded-3xl bg-slate-950 border border-orange-300/30 text-white shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
       <div class="h-1.5 bg-gradient-to-r from-lime-300 to-orange-400"></div>
@@ -524,7 +486,7 @@
       SHEET_ABOUT_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR1cQUzeATGQbL26nSaw6INioI7QItqx9miVa8T0bqhl4LAdQ1WvrZkeBY1LXrNIJWZXnWnDExAa6Dd/pub?gid=842240646&single=true&output=csv',
       SHEET_IDEA_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR1cQUzeATGQbL26nSaw6INioI7QItqx9miVa8T0bqhl4LAdQ1WvrZkeBY1LXrNIJWZXnWnDExAa6Dd/pub?gid=622637058&single=true&output=csv',
       APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycby6Qk6KjRimqUMXWI-wGCy7WlMDEGztHkGGL_O4TkDg2_PLuSWxtvDf5pZCdfR3LN52/exec',
-      ZALO_URL: 'https://zalo.me/09389389783'
+      ZALO_URL: 'https://zalo.me/0389389783'
     };
 
     const TOOLS = ['Gemini', 'Antigravity', 'VS Code', 'ChatGPT', 'Claude Code', 'Cursor IDE', 'Windsurf', 'Perplexity', 'Midjourney', 'NotebookLM', 'Vibe Coding'];
@@ -957,7 +919,7 @@
       el.className = 'px-4 py-2.5 rounded-full bg-slate-900 text-lime-200 border border-orange-300/40 shadow-xl text-xs sm:text-sm font-bold';
       el.textContent = msg;
       box.appendChild(el);
-      setTimeout(() => el.remove(), 3000);
+      setTimeout(() => el.remove(), 3200);
     }
 
     function startTypewriter() {
